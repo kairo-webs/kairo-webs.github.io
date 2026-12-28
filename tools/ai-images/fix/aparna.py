@@ -1,8 +1,8 @@
-"""Two repairs for wedding/aparna-shivansh, run once before layers-aparna.py on the first tries in tools/out/old/.
+"""Three repairs for wedding/aparna-shivansh, run once before layers-aparna.py on the first tries in tools/out/old/.
 
     tools/.venv/Scripts/python tools/ai-images/fix/aparna.py
 
-hand-s: the hand gets the blue of the arm, and beads cover a cross-shaped charm. end: the tail of the tiger skin becomes rock.
+hand-s: the hand gets the blue of the arm, and beads cover a cross-shaped charm. end: the tail of the tiger skin becomes rock. hand-p: a fifth finger under the thumb goes.
 """
 import cv2
 import numpy as np
@@ -25,3 +25,8 @@ f = np.clip(cv2.GaussianBlur(m, (0, 0), 2) * 1.6, 0, 1); f[:950] = 0; f = np.max
 s = np.roll(a, -205, 1); red = (s[..., 2].astype(int) - s[..., 0] > 40) & (yy[:h, :w] > 940 if yy.shape == (h, w) else np.mgrid[:h, :w][0] > 940); s = cv2.inpaint(s, cv2.dilate((red & (m > 0)).astype(np.uint8), np.ones((7, 7))), 5, cv2.INPAINT_TELEA)
 o = a * (1 - f[..., None]) + s * f[..., None]; fog = np.clip((np.arange(h) - h * .93) / (h * .07), 0, 1)[:, None, None] ** 1.3 * .5
 cv2.imwrite('tools/out/ap-end.png', (o * (1 - fog) + np.array([238, 214, 226.]) * fog).astype(np.uint8))
+
+a = cv2.imread('tools/out/old/ap-hand-p-1.png'); h, w = a.shape[:2]
+P = np.array([(340.5, 439), (347, 440.8), (354, 441.2), (361, 438.8), (367, 437), (372, 434.4), (380, 430), (388, 440), (372, 484), (340, 486), (325.5, 482), (329.5, 464), (334.5, 450), (339, 440.6)])
+m = np.zeros((h, w), np.float32); cv2.fillPoly(m, [np.round(P * 8).astype(np.int32)], 1, cv2.LINE_AA, 3); m = cv2.GaussianBlur(m, (0, 0), .5)[..., None]
+cv2.imwrite('tools/out/ap-hand-p.png', (a * (1 - m) + np.median(a[440:480, 390:430].reshape(-1, 3), 0) * m).round().astype(np.uint8))

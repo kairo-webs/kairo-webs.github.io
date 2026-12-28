@@ -30,5 +30,5 @@ window.INVITE = {
   countdownLine: "Two families have been counting for months. We cannot wait to see you there.",
   whatsapp: "",            // country code ke saath, + ke bina. jaise "919876543210"
   hashtag: "#ShivanshKiAparna",
-  song: "",                // "song.mp3" daalo. Khaali = built-in music
+  song: "music/song.mp3",  // wahi gaana jo Anaya & Rudra, Meher & Aarav aur Saanvi & Vivaan me hai. Khaali "" = built-in music
 };

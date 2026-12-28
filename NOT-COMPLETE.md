@@ -8,15 +8,9 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ---
 
-## 0b. Aparna & Shivansh, Shiv Parvati wedding invitation: WAITING FOR THE OWNER'S OK
+## 0b. Aparna & Shivansh: try on a real phone
 
-**Where:** `wedding/aparna-shivansh/` on `dev`, not live, not on the hub. Open `http://127.0.0.1:8471/wedding/aparna-shivansh/` after `python tools/serve.py` (`?open` skips the opening, `?to=Name` adds a guest). The owner sent the Instagram reel DhGBLMZtMnd (pehlakhat, "Shiv Parvati themed") and asked for **the same website as in the video**: same sections, order and motions, no ideas of our own. The pictures, names and words are ours; never copy that studio's picture files.
-
-**Done:** the whole page with real pictures; the checker is ok at all five sizes.
-
-**To change it:** the client's details are in `config.js`. Pictures: prompts `tools/ai-images/prompts/aparna.json`, then `fix/aparna.py` (blue hand, no tiger tail), then `layers-aparna.py`; the originals are only in `tools/out/` on the owner's PC. A picture run needs about 6.8 GB of free memory and the charger: on battery Real-ESRGAN gives black pictures.
-
-**Left to do:** the owner's review, a try on a real phone, then going live after their OK (hub entry, thumbnails, `README.md`; see `CLAUDE.md`).
+**Where:** `wedding/aparna-shivansh/`, **live** and on the hub since 28 December 2026. Look at it with `python tools/serve.py`, `http://127.0.0.1:8471/wedding/aparna-shivansh/` (`?open` skips the opening). It follows the owner's reel DhGBLMZtMnd: same sections, order and motions, no ideas of our own. The client's details are in `config.js`. Pictures: `tools/ai-images/prompts/aparna.json`, then `fix/aparna.py`, then `layers-aparna.py`; the originals are only in `tools/out/` on the owner's PC. **Left to do:** a try on a real phone.
 
 ## 0c. Pankhudi, flower shop: PAGE BUILT, REAL PICTURES MISSING
 

@@ -155,9 +155,13 @@ section{position:relative}
 #place .tab[aria-pressed=true]{background:var(--navy);color:#fff}
 
 /* her step on his palm */
-#step{height:var(--sh);--fw:max(44vw,52svh);--sh:calc(var(--fw)*2.02)}
-#step .foot{position:absolute;right:0;top:0;width:var(--fw);height:auto;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
-#step .palm{position:absolute;right:calc(var(--fw)*var(--px,.26));top:calc(var(--fw)*var(--py,1.22));width:calc(var(--fw)*1.25);height:auto;will-change:transform;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}
+#step{height:var(--sh);--fw:max(44vw,52svh);--sh:calc(var(--fw)*1.9)}
+#step .foot{position:absolute;z-index:1;right:0;top:0;width:var(--fw);height:auto;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+#step .palm{position:absolute;right:calc(var(--fw)*var(--px,.26));top:calc(var(--fw)*var(--py,1.1));width:calc(var(--fw)*1.25);will-change:transform;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}
+#step .palm img{display:block;width:100%;height:auto}
+/* the shadow of her foot, only on his hand */
+#step .palm i{position:absolute;inset:0;-webkit-mask:url(img/palm.webp) 0 0/100% 100%;mask:url(img/palm.webp) 0 0/100% 100%}
+#step .palm i::before{content:"";position:absolute;left:49%;top:14%;width:47%;height:24%;border-radius:50%;background:#2a1030;opacity:.6;filter:blur(calc(var(--fw)*.018));transform:rotate(-14deg)}
 
 /* reply */
 #reply{padding:8vh 5vw 14vh}
