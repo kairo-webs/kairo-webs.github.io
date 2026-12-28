@@ -18,6 +18,18 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Left to do:** the owner's review, a try on a real phone, then going live after their OK (hub entry, thumbnails, `README.md`; see `CLAUDE.md`).
 
+## 0c. Pankhudi, flower shop: PAGE BUILT, REAL PICTURES MISSING
+
+**Where:** `Products/pankhudi/` on `dev`, not live, not on the hub. Open `http://127.0.0.1:8471/Products/pankhudi/` after `python tools/serve.py`. The owner sent the Instagram reel Dgcn4lfB3XV ("BLOOM, The Art of Flowers") and asked for **the same website**: same sections, order and motions, our own pictures, name and words. For screenshots: `?open` skips the opening, `?s=3` starts on that bouquet, `?s=0&p=0.4&to=1` freezes a slide change.
+
+**Done:** opening, six-bouquet slider with petal storm and ribbon, six bouquets gathering, price list, rose that opens with the scroll, bouquet maker, shop, occasions, order form. The checker is ok at all five sizes, but with test shapes.
+
+**Left to do:**
+1. Pictures: `tools/.venv/Scripts/python tools/ai-images/make.py tools/ai-images/prompts/pankhudi.json` (28 pictures, to `tools/out/pk-*.png`). It needs about 6.8 GB of free memory and the charger. Look at each one and remake the wrong ones.
+2. Cut them: `tools/.venv/Scripts/python tools/ai-images/layers-pankhudi.py`. This script has not run on a real picture yet. `Products/pankhudi/img/` is not in git; on the owner's PC it holds plain coloured test shapes. Never commit those; the script writes over them.
+3. With real pictures: check the opening, each slide, the writing over the bouquets in "six bouquets", the wrap in the bouquet maker, PC and phone. Make `img/share.jpg`. Run the checker again.
+4. The owner's review, a real phone, then live only after their OK.
+
 ## 1. Tara & Kabir "Taaron ki Baraat": PAUSED, the owner did not like it
 
 **Where:** `wedding/tara-kabir/` on `dev`, not live and not on the hub. Open `http://127.0.0.1:8471/wedding/tara-kabir/` after `python tools/serve.py`. Add `?to=Sharma%20Family` for a guest's name. The owner asked for a 3D invitation more beautiful than Ishani & Vihaan.
