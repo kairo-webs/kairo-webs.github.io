@@ -12,17 +12,15 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Where:** `wedding/aparna-shivansh/`, **live** and on the hub since 28 December 2026. Look at it with `python tools/serve.py`, `http://127.0.0.1:8471/wedding/aparna-shivansh/` (`?open` skips the opening). It follows the owner's reel DhGBLMZtMnd: same sections, order and motions, no ideas of our own. The client's details are in `config.js`. Pictures: `tools/ai-images/prompts/aparna.json`, then `fix/aparna.py`, then `layers-aparna.py`; the originals are only in `tools/out/` on the owner's PC. **Left to do:** a try on a real phone.
 
-## 0c. Pankhudi, flower shop: PAGE BUILT, REAL PICTURES MISSING
+## 0c. Pankhudi, flower shop: WAITING FOR THE OWNER'S OK
 
-**Where:** `Products/pankhudi/` on `dev`, not live, not on the hub. Open `http://127.0.0.1:8471/Products/pankhudi/` after `python tools/serve.py`. The owner sent the Instagram reel Dgcn4lfB3XV ("BLOOM, The Art of Flowers") and asked for **the same website**: same sections, order and motions, our own pictures, name and words. For screenshots: `?open` skips the opening, `?s=3` starts on that bouquet, `?s=0&p=0.4&to=1` freezes a slide change.
+**Where:** `Products/pankhudi/` on `dev`, not live, not on the hub. Open `http://127.0.0.1:8471/Products/pankhudi/` after `python tools/serve.py`. The owner sent the Instagram reel Dgcn4lfB3XV ("BLOOM, The Art of Flowers") and asked for **the same website**: same sections, order and motions, our own pictures, name and words. For screenshots: `?open` skips the opening, `?s=3` starts on that bouquet, `?s=0&p=0.4&to=1` freezes a slide change (its writing stays the old one; that is only in this mode).
 
-**Done:** opening, six-bouquet slider with petal storm and ribbon, six bouquets gathering, price list, rose that opens with the scroll, bouquet maker, shop, occasions, order form. The checker is ok at all five sizes, but with test shapes.
+**Done:** the whole page with real pictures; the checker is ok at all five sizes. The opening rose is one photo unfolded by `rose.js`.
 
-**Left to do:**
-1. Pictures: `tools/.venv/Scripts/python tools/ai-images/make.py tools/ai-images/prompts/pankhudi.json` (28 pictures, to `tools/out/pk-*.png`). It needs about 6.8 GB of free memory and the charger. Look at each one and remake the wrong ones.
-2. Cut them: `tools/.venv/Scripts/python tools/ai-images/layers-pankhudi.py`. This script has not run on a real picture yet. `Products/pankhudi/img/` is not in git; on the owner's PC it holds plain coloured test shapes. Never commit those; the script writes over them.
-3. With real pictures: check the opening, each slide, the writing over the bouquets in "six bouquets", the wrap in the bouquet maker, PC and phone. Make `img/share.jpg`. Run the checker again.
-4. The owner's review, a real phone, then live only after their OK.
+**To change it:** words, flowers and prices are in `data.js` (`whatsapp` is empty: a real number goes there). Pictures: prompts `tools/ai-images/prompts/pankhudi.json`, made with `make.py`, cut with `layers-pankhudi.py`; the originals are only in `tools/out/` on the owner's PC.
+
+**Left to do:** the owner's review, a try on a real phone, then going live after their OK (hub entry, thumbnails, `README.md`; see `CLAUDE.md`).
 
 ## 1. Tara & Kabir "Taaron ki Baraat": PAUSED, the owner did not like it
 

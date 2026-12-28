@@ -1,6 +1,7 @@
 import { SHOP, FL, STEMS, WRAP, MAX, OCC, rs, wa } from './data.js';
 import { TAU, $, $$, cl, ss, mix, out, calm, rnd, load, bits, fit, stamp, wipe } from './art.js';
 import { createStage } from './stage.js';
+import { createRose } from './rose.js';
 const Q = new URLSearchParams(location.search), body = document.body, small = () => innerWidth < 800;
 
 // ---------- words that come from data.js
@@ -31,13 +32,13 @@ function drawSix(q, T) {
   for (const [e, v] of [[$('.t1', six), a], [$('.t2', six), c]]) { e.style.opacity = v; e.style.filter = v > 0 && v < 1 && !ph ? `blur(${((1 - v) * 10).toFixed(1)}px)` : 'none'; e.style.transform = `translate(-50%,${((1 - v) * 18).toFixed(1)}px)`; }
 }
 
-// ---------- the rose opens with the scroll: each later stage grows from behind the one before
-const bloom = $('#bloom'), bc = $('canvas', bloom), bg = bc.getContext('2d'), rose = $('.rose', bloom), glow = $('.glow', bloom), SIZE = [.20, .36, .62, 1], R = [1, 2, 3, 4].map((n, i) => { const e = document.createElement('img'); e.src = `img/bloom-${n}.webp`; e.alt = i === 3 ? 'A red rose, fully open' : ''; e.loading = 'lazy'; e.style.zIndex = 5 - i; rose.append(e); return e; }), li = $$('li', bloom), ln = $$('h2>span', bloom), DUST = Array.from({ length: 26 }, (_, k) => ({ a: k / 26 * TAU + rnd(-.2, .2), r: rnd(.75, 1.7), s: rnd(.035, .1), w: rnd(TAU), spin: rnd(-1, 1), k, z: k % 5 === 0 ? 'l' : k % 3 ? 's' : 'm' }));
-let red = []; const at = [[0, .001], [.14, .34], [.36, .56], [.58, .80]];
+// ---------- the rose opens with the scroll
+const bloom = $('#bloom'), bc = $('canvas', bloom), bg = bc.getContext('2d'), rose = $('.rose', bloom), glow = $('.glow', bloom), li = $$('li', bloom), ln = $$('h2>span', bloom), DUST = Array.from({ length: 26 }, (_, k) => ({ a: k / 26 * TAU + rnd(-.2, .2), r: rnd(.75, 1.7), s: rnd(.035, .1), w: rnd(TAU), spin: rnd(-1, 1), k, z: k % 5 === 0 ? 'l' : k % 3 ? 's' : 'm' }));
+let red = [], unfold = null, asked = false; const at = [[0, .001], [.14, .34], [.36, .56], [.58, .80]];
 function drawBloom(q, T) {
-  const { w, h, d } = fit(bc), ph = w < 800; if (calm) q = 1; let vis = SIZE[0];
-  R.forEach((e, i) => { const g = i ? ss(at[i][0], at[i][1], q) : 1, gone = i < 3 ? ss(mix(at[i + 1][0], at[i + 1][1], .45), at[i + 1][1], q) : 0, grow = i < 3 ? ss(at[i + 1][0], at[i + 1][1], q) : 0, s = mix(i ? SIZE[i - 1] * .92 : SIZE[0], SIZE[i], g) * (1 + grow * .16) * (i === 3 ? 1 + ss(.8, 1, q) * .08 : 1); if (g > 0) vis = Math.max(vis, s * (1 - gone)); e.style.opacity = i && g <= 0 ? 0 : 1 - gone; e.style.transform = `scale(${s.toFixed(4)}) rotate(${((q - 1) * 70 + i * 12).toFixed(2)}deg)`; });
-  glow.style.transform = `scale(${(.35 + vis * .9).toFixed(3)})`; wipe(bg); const k = ss(.62, .95, q), cx = rose.offsetLeft + rose.offsetWidth / 2, cy = rose.offsetTop + rose.offsetHeight / 2, r = rose.offsetWidth / 2;
+  if (!asked) { asked = true; bits('rose').then((a) => { red = a; }); createRose(rose, 'img/bloom.webp', 'A red rose, fully open').then((f) => { unfold = f; }); }
+  const { w, h, d } = fit(bc), ph = w < 800; if (calm) q = 1; const p = ss(.04, .84, q); unfold?.(p); rose.style.transform = `scale(${mix(.86, 1.06, ss(0, 1, q)).toFixed(4)}) rotate(${((q - 1) * 38).toFixed(2)}deg)`;
+  glow.style.transform = `scale(${(.55 + p * .8).toFixed(3)})`; wipe(bg); const k = ss(.62, .95, q), cx = rose.offsetLeft + rose.offsetWidth / 2, cy = rose.offsetTop + rose.offsetHeight / 2, r = rose.offsetWidth / 2;
   if (k > 0 && red.length) for (const f of DUST) stamp(bg, d, red[f.k % red.length][f.z], cx + Math.cos(f.a + k * .3) * r * mix(.4, f.r, k) * (ph ? 1 : 1.25), cy + Math.sin(f.a + k * .3) * r * mix(.4, f.r, k) + Math.sin(T * .7 + f.w) * 8, f.s * r * 2, f.w + T * f.spin * .4, cl(k * 2.5) * (f.z === 'l' ? .85 : 1), .5 + .5 * Math.abs(Math.cos(T * .5 + f.w)));
   ln.forEach((e, i) => { const v = ss(.03 + i * .06, .14 + i * .06, q); e.style.opacity = v; e.style.transform = `translateY(${((1 - v) * 40).toFixed(1)}px)`; });
   li.forEach((e, i) => { const v = ss(at[i + 1][0] + .06, at[i + 1][1], q); e.style.opacity = v; e.style.transform = `translateY(${((1 - v) * 24).toFixed(1)}px)`; });
@@ -47,7 +48,7 @@ function drawBloom(q, T) {
 const vase = $('.vase'), stemsBox = $('.stems'), list = $('.list'), mine = [];
 list.innerHTML = STEMS.map((s) => `<button type="button" data-id="${s.id}"><img src="img/stem-${s.id}.webp" alt="" loading="lazy"><span><b>${s.name}</b><i>${s.says}</i></span><em>${rs(s.price)}</em></button>`).join('');
 const SPOT = [[0, .02], [-15, .0], [15, .0], [-7, .13], [8, .13], [-25, -.05], [25, -.05], [0, .23], [-16, .16], [17, .16], [-32, -.13], [32, -.13], [-9, .29], [10, .29], [0, -.12]];       // angle, how much taller
-function place() { mine.forEach((m, k) => { const [a, t] = SPOT[k], g = ['euca', 'gyp', 'fern'].includes(m.s.id); m.e.style.zIndex = Math.round(50 - t * 100) - (g ? 40 : 0); m.e.style.transform = `translateX(-50%) rotate(${a}deg) scale(${(1 + t * .55 + (g ? .06 : 0)).toFixed(3)})`; }); }
+function place() { mine.forEach((m, k) => { const [a, t] = SPOT[k], g = ['euca', 'gyp', 'fern'].includes(m.s.id); m.e.style.zIndex = Math.round(50 - t * 100) - (g ? 40 : 0); m.e.style.transform = `translateX(-50%) rotate(${a * .74}deg) scale(${(1 + t * .5 + (g ? .06 : 0)).toFixed(3)})`; }); }
 function tally() {
   const n = {}; mine.forEach((m) => { n[m.s.id] = (n[m.s.id] || 0) + 1; }); const rows = STEMS.filter((s) => n[s.id]), sum = rows.reduce((a, s) => a + s.price * n[s.id], 0) + (rows.length ? WRAP : 0), full = mine.length >= MAX;
   $('.sum ul').innerHTML = rows.map((s) => `<li><span>${n[s.id]} × ${s.name}</span><span>${rs(s.price * n[s.id])}</span></li>`).join('') + (rows.length ? `<li><span>Paper and bow</span><span>${rs(WRAP)}</span></li>` : '<li class="no">Nothing yet. Three stems already make a small bunch.</li>');
@@ -89,7 +90,7 @@ function frame(n) {
   if (loading) { lt += dt; drawLoad(lt); if (lt > 2.45) enter(); if (lt > 3.1) { loading = false; lay.remove(); } }
   stage.frame(dt, y, hold);
   const run = (i) => y + vh * 1.05 > box[i][0] && y < box[i][0] + box[i][1] + vh; if (y + vh * 2.2 > box[0][0] && opened) sixLoad();
-  if (run(0)) drawSix(cl((y - box[0][0]) / box[0][1]), T); if (run(1)) { if (!red.length) bits('rose').then((a) => { red = a; }); drawBloom(cl((y - box[1][0]) / box[1][1]), T); }
+  if (run(0)) drawSix(cl((y - box[0][0]) / box[0][1]), T); if (run(1)) drawBloom(cl((y - box[1][0]) / box[1][1]), T);
   nav.classList.toggle('past', y > vh * .85); nav.classList.toggle('red', y > box[1][0] - 40 && y < box[1][0] + box[1][1] + vh - 60);
   if (calm) return;
   for (const f of fr) { const v = ss(f.y, f.y + vh * .5, y + vh); if (v !== f.v) { f.v = v; f.e.style.setProperty('--open', v.toFixed(3)); } }

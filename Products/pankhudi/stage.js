@@ -37,7 +37,7 @@ export function createStage(root, ui) {
 
   // a satin ribbon that runs round the bouquet; the half behind it is painted on the back canvas
   function ribbon(rib, y, rx, ry, wide, from, to, turn, al) {
-    if (al <= .01 || to - from < .01) return; const n = Math.ceil((to - from) * 84), P = [];
+    if (al <= .01 || to - from < .01) return; const n = Math.ceil((to - from) * 260), P = [];
     for (let i = 0; i <= n; i++) { const q = from + (to - from) * i / n, a = q * TAU + turn, end = Math.min(1, Math.min(q - from, to - q) * 9), tw = Math.sin(a * 1 + turn * .6 + .5), hw = wide * (.16 + .84 * Math.abs(tw)) * Math.sqrt(end) / 2; P.push([cx + Math.cos(a) * rx, y + Math.sin(a) * ry + Math.cos(a * 2 + turn) * ry * .22 + (q - .5) * ry * .9, hw, Math.sin(a), tw]); }
     for (const g of [gb, gf]) { g.setTransform(d, 0, 0, d, 0, 0); g.globalAlpha = al; }
     for (let i = 0; i < n; i++) { const a = P[i], b = P[i + 1], g = a[3] > 0 ? gf : gb, k = cl(.5 + a[4] * .55), sh = Math.pow(cl(1 - Math.abs(a[4] - .55) * 3), 2) * 38; g.fillStyle = g.strokeStyle = `rgb(${rib[0].map((v, j) => Math.min(255, mix(rib[1][j], v, k) + sh) | 0).join()})`; g.lineWidth = .7; g.beginPath(); g.moveTo(a[0], a[1] - a[2]); g.lineTo(b[0], b[1] - b[2]); g.lineTo(b[0], b[1] + b[2]); g.lineTo(a[0], a[1] + a[2]); g.closePath(); g.fill(); g.stroke(); }
@@ -46,7 +46,7 @@ export function createStage(root, ui) {
     if (show <= .01 || !x.art.length) return;
     for (const q of FLOAT[i]) {
       const a = q.a + Math.sin(T * .12 + q.w) * .09, r = q.r * mix(.35, 1, show) * u * .6 * (1 + push * .9), X = cx + Math.cos(a) * r * (phone ? .8 : 1.3) - tx * q.par - push * dir * w * .5, Y = cy + Math.sin(a) * r * (phone ? .92 : .86) - ty * q.par + Math.sin(T * .7 + q.w) * 8;
-      const text = phone ? cl((h * .64 - Y) / (h * .05)) : q.z === 'l' ? 1 : cl((Math.abs(X - w * .14) - w * .11) / 40 + cl((Math.abs(Y - h * .5) - h * .24) / 40));       // keep the writing clear
+      const text = phone ? cl((h * .64 - Y) / (h * .05)) : q.z === 'l' ? 1 : cl((Math.abs(X - w * .14) - w * .11) / 40 + cl((Math.abs(Y - h * .5) - h * .24) / 40)) * cl((Math.abs(X - w * .89) - w * .09) / 40 + cl((Math.abs(Y - h * .52) - h * .12) / 40));       // keep the writing clear
       stamp(q.front ? gf : gb, d, x.art[q.k % x.art.length][q.z], X, Y, q.size * u, q.w + T * q.spin, cl(show * 1.6 - .3) * text * (1 - push), Math.cos(T * .5 + q.w) * .35 + .65);
     }
   }
@@ -62,7 +62,7 @@ export function createStage(root, ui) {
     rays.style.opacity = b.f.dark && !still && !calm ? ss(.4, .55, p) * (1 - ss(.72, 1, p)) * .5 : 0;
     if (!still) around(a, A, 1, leave); around(b, B, still ? out(one) : ss(.56, .95, p), 0);
     // ribbons: a quiet one stays low round the stems, a big one sweeps over the flowers while the bouquet arrives
-    const rx = phone ? w * .47 : u * .56, low = cy + u * .13, k = still ? 1 : p;
+    const rx = phone ? w * .47 : u * .5, low = cy + u * .13, k = still ? 1 : p;
     if (!still) ribbon(a.rib, low, rx, u * .055, u * .036, 0 + leave * .72, .72, .35 + T * .1, 1);
     ribbon(b.rib, low, rx, u * .055, u * .036, 0, .72 * (still ? out(one) : ss(.36, .62, k)), .35 + T * .1, 1);
     const q = still ? cl((born - .2) / 1.6) : cl((p - .5) / .5); if (q > 0 && q < 1 && !calm) ribbon(b.rib, cy - u * .16, rx * .96, u * .1, u * .06, cl(q * 2.1 - 1), cl(q * 2), 2.4 + q * 2.6, 1 - ss(.86, 1, q));
