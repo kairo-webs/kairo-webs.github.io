@@ -8,6 +8,20 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ---
 
+## 0b. Aparna & Shivansh, Shiv Parvati wedding invitation: REAL PICTURES MISSING
+
+**Where:** `wedding/aparna-shivansh/`, not live, not on the hub. Open `http://127.0.0.1:8471/wedding/aparna-shivansh/` after `python tools/serve.py` (`?open` skips the opening, `?to=Name` adds a guest). The owner sent the Instagram reel DhGBLMZtMnd (pehlakhat, "Shiv Parvati themed") and asked for **the same website as in the video**: same sections, order and motions, no ideas of our own. The pictures, names and words are ours; never copy that studio's picture files.
+
+**The video's order, already built:** arch card with "Tap to Enter", white clouds, camera goes up through the sky, names climb out behind the peak and the peak covers them on scroll; one tall picture of Shiv, Parvati and Nandi; card under a ridge of peaks; temple and lake; six plaques in pairs along a beaded thread; shivling with a cobra rising behind it; "Meet the bride and groom" with words darkening on scroll; his hand from the left and hers from the right; small photos turning around a line; big couple photo; map with venue buttons; her foot coming down to his palm; reply card; countdown; the pair from behind looking at the temple. The hands move sideways with the scroll because the owner asked for the same as the video.
+
+**Done:** the whole page, tested with coloured shapes in place of pictures. `img/` is **not in git**, because it holds only those shapes, so a fresh copy shows no pictures.
+
+**Left to do**
+1. Make the 23 pictures: `tools/.venv/Scripts/python tools/ai-images/make.py tools/ai-images/prompts/aparna.json`. It asks for 8 GB of free memory. With `--offload-to-cpu --mmap` added to the `sd-server.exe` command a run took about 4.2 GB, so about 6.8 GB free is the least; the owner's PC had about 6 on 28 December 2026. Spline cannot help: the free account has no picture credits. Look at every picture, above all faces, fingers and toes, and change the seed if one is wrong.
+2. `tools/.venv/Scripts/python tools/ai-images/layers-aparna.py` cuts them into `img/`. It has not been run on real pictures yet.
+3. Fit the page to them. `main.js`: `HAND` (where the hands meet), `KEYS` (sky colours). `style.css`: `--pk` (where the peak is in the big picture), `#ling` (cobra behind the stone), `#step` (foot and palm).
+4. Make `img/share.jpg` (1200x630) and `CREDITS.md`, commit `img/`, run the checker at all five sizes, then the owner's review.
+
 ## 1. Tara & Kabir "Taaron ki Baraat": PAUSED, the owner did not like it
 
 **Where:** `wedding/tara-kabir/` on `dev`, not live and not on the hub. Open `http://127.0.0.1:8471/wedding/tara-kabir/` after `python tools/serve.py`. Add `?to=Sharma%20Family` for a guest's name. The owner asked for a 3D invitation more beautiful than Ishani & Vihaan.
