@@ -59,12 +59,12 @@ section{position:relative}
 .mist{position:absolute;left:-15%;width:130%;height:46vh;background:var(--mist) center/100% 100%;pointer-events:none;z-index:2;animation:drift 26s ease-in-out infinite alternate}
 
 /* the names come out from behind the mountain */
-/* --pk: how far down the picture the mountain top is */
-#hero{padding-top:60svh;--iw:max(100vw,92svh);--pk:.21}
+/* --pk: how far down the picture the mountain top is, --c: which part of its width stands in the middle */
+#hero{padding-top:60svh;--iw:max(100vw,92svh);--pk:.128;--c:.5}
 #names{position:absolute;left:0;right:0;top:9svh;text-align:center;color:#fff;will-change:transform;transform-origin:50% 90%}
 #names h1{font:400 min(13vw,17.5svh)/.98 var(--d);text-shadow:0 3px 40px #14226a80}
 #names h1 i{display:block;font:400 .52em/1.05 var(--s)}
-#hero .big{position:relative;margin-top:calc(var(--iw)*-1.5*var(--pk));width:var(--iw);height:auto;left:50%;margin-left:calc(var(--iw)/-2);will-change:transform;-webkit-mask:linear-gradient(#000 84%,transparent 99%);mask:linear-gradient(#000 84%,transparent 99%)}
+#hero .big{position:relative;margin-top:calc(var(--iw)*-1.5*var(--pk));width:var(--iw);height:auto;left:50%;margin-left:calc(var(--iw)*-1*var(--c));will-change:transform;-webkit-mask:linear-gradient(#000 84%,transparent 99%);mask:linear-gradient(#000 84%,transparent 99%)}
 
 /* the invitation under the golden arch */
 #card{margin-top:-15vh;z-index:3;padding:0 5vw}
@@ -105,10 +105,11 @@ section{position:relative}
 .arch>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;filter:drop-shadow(0 16px 34px #35206a40)}
 
 /* the shivling: a cobra rises behind it */
-#ling{margin-top:-8vh}
-#ling .tall{position:relative;width:var(--iw);left:50%;margin-left:calc(var(--iw)/-2);--iw:max(100vw,92svh);-webkit-mask:linear-gradient(transparent,#000 20%,#000 84%,transparent 99%);mask:linear-gradient(transparent,#000 20%,#000 84%,transparent 99%)}
-#ling .pic{width:100%;height:auto}
-#ling .naag{position:absolute;left:var(--nx,50%);top:var(--ny,14%);width:var(--nw,9%);height:var(--nh,17%);margin-left:calc(var(--nw,9%)/-2);overflow:hidden;-webkit-mask:radial-gradient(ellipse var(--dw,62%) var(--dh,18%) at 50% 100%,transparent 96%,#000 100%);mask:radial-gradient(ellipse var(--dw,62%) var(--dh,18%) at 50% 100%,transparent 96%,#000 100%)}
+#ling{margin-top:4vh}
+#ling .tall{position:relative;width:var(--iw);left:50%;margin-left:calc(var(--iw)/-2);--iw:max(100vw,92svh)}
+#ling .pic{width:100%;height:auto;-webkit-mask:linear-gradient(transparent,#000 9%,#000 84%,transparent 99%);mask:linear-gradient(transparent,#000 9%,#000 84%,transparent 99%)}
+#ling .stone{position:absolute;left:38%;top:8.5%;width:26%;height:auto}
+#ling .naag{position:absolute;left:50.8%;top:-5.5%;width:25%;height:27%;margin-left:-12.5%;overflow:hidden}
 #ling .naag img{width:100%;height:auto;will-change:transform}
 
 /* meet the couple */
@@ -117,18 +118,18 @@ section{position:relative}
 #meet h2 .up{letter-spacing:.02em}
 .wreath{position:relative;width:min(100%,820px);margin:clamp(70px,9vw,130px) auto 0;padding:clamp(130px,15vw,200px) clamp(52px,11vw,150px) clamp(120px,13vw,180px)}
 .wreath>.tr{position:absolute;top:0;left:50%;width:clamp(70px,9vw,120px);transform:translate(-50%,-46%)}
-.wreath .li{position:absolute;width:clamp(92px,17vw,210px)}
-.wreath .li.a{left:-1%;top:6%}.wreath .li.b{right:-1%;top:6%;transform:scaleX(-1)}
-.wreath .li.c{left:7%;bottom:1%;transform:scaleY(-1)}.wreath .li.d{right:7%;bottom:1%;transform:scale(-1)}
+.wreath .li{position:absolute;width:clamp(84px,12.5vw,172px)}
+.wreath .li.a{left:-4%;top:6%}.wreath .li.b{right:-4%;top:6%;transform:scaleX(-1)}
+.wreath .li.c{left:3%;bottom:1%;transform:scaleY(-1)}.wreath .li.d{right:3%;bottom:1%;transform:scale(-1)}
 .wreath p{font-size:clamp(20px,1.85vw,30px);line-height:1.55}
 .wreath span{will-change:opacity}
 
 /* two hands */
 #hands{height:max(46vw,62svh);margin-top:-4vh}
-#hands img{position:absolute;height:auto;will-change:transform;top:50%}
-#hands{--w:max(52vw,64svh)}
-#hands .his{right:calc(50% - var(--w)*.02);width:var(--w)}
-#hands .her{left:calc(50% - var(--w)*.02);width:var(--w)}
+#hands img{position:absolute;height:auto;will-change:transform;top:50%;-webkit-mask:linear-gradient(#000 72%,transparent 99%);mask:linear-gradient(#000 72%,transparent 99%)}
+#hands{--w:max(53.4vw,64svh)}
+#hands .his{right:calc(50% - var(--w)*.055);width:var(--w)}
+#hands .her{left:calc(50% - var(--w)*.055);width:var(--w)}
 #hands .glow{position:absolute;left:50%;top:50%;width:62vmin;height:62vmin;margin:-31vmin;background:radial-gradient(closest-side,#fffbe0,#ffe08a99 26%,transparent),repeating-conic-gradient(#ffe9a855 0 3deg,transparent 3deg 14deg);-webkit-mask:radial-gradient(closest-side,#000 20%,transparent);mask:radial-gradient(closest-side,#000 20%,transparent)}
 
 /* photos turning around the words */
@@ -155,8 +156,8 @@ section{position:relative}
 
 /* her step on his palm */
 #step{height:var(--sh);--fw:max(44vw,52svh);--sh:calc(var(--fw)*2.02)}
-#step .foot{position:absolute;right:max(-2vw,calc(50% - 700px));top:0;width:var(--fw);height:auto;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
-#step .palm{position:absolute;right:calc(max(-2vw,50% - 700px) + var(--fw)*var(--px,.10));top:calc(var(--fw)*var(--py,1.22));width:calc(var(--fw)*1.25);height:auto;will-change:transform;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}
+#step .foot{position:absolute;right:0;top:0;width:var(--fw);height:auto;-webkit-mask:linear-gradient(transparent,#000 22%);mask:linear-gradient(transparent,#000 22%)}
+#step .palm{position:absolute;right:calc(var(--fw)*var(--px,.26));top:calc(var(--fw)*var(--py,1.22));width:calc(var(--fw)*1.25);height:auto;will-change:transform;-webkit-mask:linear-gradient(90deg,transparent,#000 24%);mask:linear-gradient(90deg,transparent,#000 24%)}
 
 /* reply */
 #reply{padding:8vh 5vw 14vh}
@@ -177,18 +178,26 @@ section{position:relative}
 .count{display:flex;justify-content:center;gap:clamp(18px,5vw,84px);font-size:clamp(17px,1.3vw,21px)}
 .count b{display:block;font:600 clamp(48px,6.8vw,108px)/1.05 var(--b);color:#a8690f;font-variant-numeric:lining-nums tabular-nums;min-width:1.1em}
 #end .scene{height:max(66.67vw,94svh);margin-top:4vh;-webkit-mask:linear-gradient(transparent,#000 30%);mask:linear-gradient(transparent,#000 30%)}
-#end footer{background:#1c1a4a;color:var(--light);padding:44px 7vw 56px}
+#end footer{position:relative;margin-top:-150px;background:linear-gradient(#1c1a4a00,#1c1a4a 150px);color:var(--light);padding:158px 7vw 56px}
 #end footer .hi{font-size:clamp(25px,2.5vw,40px);color:#ffdc98}
 #end footer small{display:block;font-size:16px;max-width:44em;margin:14px auto 0}
 
 @media (max-width:760px){
-  #hero{--iw:max(100vw,84svh)}
+  #gate{background:linear-gradient(#b49ae0,#d9a5d8 46%)}
+  #gate>.bg{top:auto;bottom:0;height:76svh;-webkit-mask:linear-gradient(transparent,#000 26%);mask:linear-gradient(transparent,#000 26%)}
+  .card0{top:3svh;height:62svh;justify-content:flex-start;padding-top:min(25vw,14svh)}
+  .card0>svg{-webkit-mask:linear-gradient(#000 56%,transparent 92%);mask:linear-gradient(#000 56%,transparent 92%)}
+  .card0 h1{font-size:min(13.4vw,7.4svh);line-height:1.04}
+  .card0 .bl{top:15%;width:7%}.card0 .bl.a{left:9%}.card0 .bl.b{right:9%}
+  .card0 .dt{margin-top:3%;padding-top:2%}
+  #hero{--iw:max(148vw,62svh);--c:.45}
   #names{top:13svh}
   #names h1{font-size:18.5vw}
   .dome{padding-top:44vw}
   .dome h3{font-size:17vw}
   .dome .bl{top:37vw}
   .scene{height:88svh}
+  #end .scene{height:max(125vw,58svh)}
   .list{grid-template-columns:1fr;gap:7vh;padding-left:12vw}
   #thread{left:3vw}
   .fn,.fn:nth-of-type(even){justify-self:center;margin:0;max-width:330px;min-height:118vw;padding-top:33vw;padding-bottom:33vw}
@@ -205,3 +214,4 @@ section{position:relative}
   .count b{font-size:15vw}
 }
 @media (prefers-reduced-motion:reduce){.mist,#sky i,.bl,.burst #cloud i{animation:none!important}.gone{animation:fade .5s both;-webkit-mask:none;mask:none}@keyframes fade{to{opacity:0}}}
+@media (max-width:760px) and (max-height:700px){#gate>.bg{height:66svh}.card0{padding-top:12svh}.card0 h1{font-size:5.9svh}.card0 .tr{top:4%;width:9%}.card0 .to{margin:0}.card0 .dt{margin-top:1%;padding-top:1%;line-height:1.15}.card0 .bl{top:12%}}
