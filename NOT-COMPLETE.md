@@ -12,15 +12,31 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Where:** `wedding/aparna-shivansh/`, **live** and on the hub since 28 December 2026. Look at it with `python tools/serve.py`, `http://127.0.0.1:8471/wedding/aparna-shivansh/` (`?open` skips the opening). It follows the owner's reel DhGBLMZtMnd: same sections, order and motions, no ideas of our own. The client's details are in `config.js`. Pictures: `tools/ai-images/prompts/aparna.json`, then `fix/aparna.py`, then `layers-aparna.py`; the originals are only in `tools/out/` on the owner's PC. **Left to do:** a try on a real phone.
 
-## 0c. Pankhudi, flower shop: WAITING FOR THE OWNER'S OK
+## 0c. Pankhudi, flower shop: try on a real phone
 
-**Where:** `Products/pankhudi/` on `dev`, not live, not on the hub. Open `http://127.0.0.1:8471/Products/pankhudi/` after `python tools/serve.py`. The owner sent the Instagram reel Dgcn4lfB3XV ("BLOOM, The Art of Flowers") and asked for **the same website**: same sections, order and motions, our own pictures, name and words. For screenshots: `?open` skips the opening, `?s=3` starts on that bouquet, `?s=0&p=0.4&to=1` freezes a slide change (its writing stays the old one; that is only in this mode).
+**Where:** `Products/pankhudi/`, **live** and on the hub since 29 December 2026. Open `http://127.0.0.1:8471/Products/pankhudi/` after `python tools/serve.py`. The owner sent the Instagram reel Dgcn4lfB3XV ("BLOOM, The Art of Flowers") and asked for **the same website**: same sections, order and motions, our own pictures, name and words. For screenshots: `?open` skips the opening, `?s=3` starts on that bouquet, `?s=0&p=0.4&to=1` freezes a slide change (its writing stays the old one; that is only in this mode).
 
-**Done:** the whole page with real pictures; the checker is ok at all five sizes. The opening rose is one photo unfolded by `rose.js`. On 29 December 2026 the owner had the ribbon round the bouquet replaced: single petals circle it all the time (`circle()` in `stage.js`), and in a slide change the same petals close round the old bouquet, burst outwards and uncover the new one. Waiting for the owner's review of this.
+**Done:** the whole page with real pictures; the checker is ok at all five sizes. The opening rose is one photo unfolded by `rose.js`. On 29 December 2026 the owner had the ribbon round the bouquet replaced: single petals circle it all the time (`circle()` in `stage.js`), and in a slide change the same petals close round the old bouquet, burst outwards and uncover the new one.
 
 **To change it:** words, flowers and prices are in `data.js` (`whatsapp` is empty: a real number goes there). Pictures: prompts `tools/ai-images/prompts/pankhudi.json`, made with `make.py`, cut with `layers-pankhudi.py`; the originals are only in `tools/out/` on the owner's PC.
 
-**Left to do:** the owner's review, a try on a real phone, then going live after their OK (hub entry, thumbnails, `README.md`; see `CLAUDE.md`).
+**Left to do:** a try on a real phone.
+
+## 0d. Exotic India Travel Planner: two themes live, facts to confirm
+
+**Where:** `travel/exotic-india/` (theme 1) and `travel/exotic-india-bus/` (theme 2), both **live** and on the hub since 29 December 2026 at the owner's request, with the booking phone, email and photos from the business's public Instagram `exotic_travel_india`. Open `http://127.0.0.1:8471/travel/exotic-india/` after `python tools/serve.py`. A real business, so nothing is invented and the footer says it is a proposal. If they ask for a photo or number to be taken off, do it at once on `main` too.
+
+**How it works:** `config.js` holds trips, dates, prices and the 24 posts; `photos.js` the pictures, hero positions and credits. In the hero the place name rises from behind the hills (the `-cut.webp` pictures come from `tools/ai-images/sky.py`). A trip whose `start` has passed changes to "ask for the next date" by itself. Every fact is from their public posts of 22 to 28 December 2026. Place photos are from Wikimedia Commons, credited in the footer.
+
+**Nature between the sections (owner's wish, 29 December 2026):** clouds rise over the hero, a Ganga wave opens Rishikesh, sunset clouds Mussoorie, pines Nainital, a night hill "One trip". Each is a `.seam` in `index.html`; `climb()` in `main.js` lifts its layers with the scroll. Sizes, the join (`--cut`) and the colour above (`--from`) are in `style.css`. Pictures: `tools/ai-images/prompts/nature.json`, then `tools/ai-images/seam.py`; `nt-valley.png` is `nt-pine.png` mirrored and joined to itself. Known: on the very first visit the scroll stops once for about 0.4 s near the end of the hero (GTX 1650); it does so without the new layers too, and `decoding: 'async'` on the hero photos did not help.
+
+**Each place on the full screen (owner's wish, 29 December 2026: show nature and city well):** a `.view` in every trip shows its nature, then clouds roll up and the town comes out of them. Photos and words are in `views` in `photos.js`, the movement is `look()` in `main.js`. Wikimedia blocks many large downloads: ask for 1920 or 3840 px versions, one every few seconds. `v-mist` and `v-lake` are 1920 px wide; larger originals exist.
+
+**Left to do:** 1. Ask the client: their second booking number (posts show two different ones), the Mussoorie price (one reel says 4,999, the others 6,999), the next trip dates, the usual advance, a large logo (ours is 150 px), original photos, and permission for photos with travellers. 2. Older posts: Instagram shows only 24 of 244 without signing in. 3. A real phone.
+
+**Theme 2, "the night bus":** `travel/exotic-india-bus/`, `http://127.0.0.1:8471/travel/exotic-india-bus/`. The owner liked theme 1 and asked on 29 December 2026 for a second, better one with booking, to choose one or keep both. A bus stays in the centre while scrolling drives it out of Delhi through tunnels to the three places; its LED board shows place and date. Then a comparison, the real reel with jump points, a seat picker with a live ticket that goes to WhatsApp, and the 24 posts. It reads trips, prices and posts from theme 1 (`../exotic-india/config.js` and `img/posts/`), so **do not delete theme 1 without moving those**. `scenes.js` holds places, colours and flying pieces. On 29 December 2026 the owner had the yellow minibus replaced by a dark blue night coach with a lit cabin; the colour film over the places is lighter now. Bus, road and small objects: `tools/ai-images/prompts/exotic-bus.json`. The seat plan (16 seats) is a guess: ask the client for the real one.
+
+**Backend, later (owner's wish):** new Instagram posts should appear by themselves. That needs the client's account to be Professional and one login to allow the official Instagram API; tokens last 60 days and must be refreshed by the server. Trip dates and prices should be drafted from captions and approved by a person, because the captions contradict each other. Real seat availability also needs the backend.
 
 ## 3. BARAF: try on a real phone
 

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exotic India Travel Planner | The night bus from Delhi to the hills</title>
+<meta name="description" content="Group trips from Delhi/NCR to Rishikesh, Mussoorie and Nainital. Pick your seat and book on WhatsApp.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#14161a">
+<link rel="icon" href="img/logo.webp">
+<link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#book">Skip to booking</a>
+<header class="top">
+  <a class="brand" href="#ride"><img src="img/logo.webp" alt="" width="50" height="50"><span>Exotic India<small>Travel Planner</small></span></a>
+  <nav aria-label="Main"><a href="#compare">Compare trips</a><a href="#video">See a trip</a><a href="#insta">Instagram</a><a href="#know">Good to know</a></nav>
+  <a class="btn small" href="#book">Pick a seat</a>
+</header>
+
+<main>
+<section class="ride" id="ride" aria-label="The ride from Delhi to the hills">
+  <div class="stick">
+    <div class="scenes" id="scenes" aria-hidden="true"></div>
+    <div class="bus" id="bus" aria-hidden="true"><i class="shade"></i><img src="img/bus.webp" alt=""><i class="lamp l"></i><i class="lamp r"></i><b class="led" id="led"></b></div>
+    <div class="stops" id="stops">
+      <article class="stop on" data-stop="delhi">
+        <div class="say"><h1>Get on alone. Get off with friends.</h1></div>
+        <div class="do"><p>Group trips from Delhi/NCR to the hills. The bus leaves at night.</p><a class="btn" href="#book">Pick a seat</a></div>
+      </article>
+      <article class="stop" data-stop="rishikesh">
+        <div class="say"><h2>Rafting by day, DJ and bonfire by night</h2></div>
+        <div class="do"><p class="when"></p><p class="cost"></p><a class="btn" data-book="rishikesh" href="#book">Book Rishikesh</a></div>
+      </article>
+      <article class="stop" data-stop="mussoorie">
+        <div class="say"><h2>Girls only. No boys, no stress</h2></div>
+        <div class="do"><p class="when"></p><p class="cost"></p><a class="btn" data-book="mussoorie" href="#book">Book Mussoorie</a></div>
+      </article>
+      <article class="stop" data-stop="nainital">
+        <div class="say"><h2>Kainchi Dham first, then the lakes</h2></div>
+        <div class="do"><p class="when"></p><p class="cost"></p><a class="btn" data-book="nainital" href="#book">Book Nainital</a></div>
+      </article>
+    </div>
+    <nav class="route" id="route" aria-label="Stops"></nav>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <div class="wrap">
+    <h2>Which trip is yours?</h2>
+    <div class="cols" id="cols"></div>
+  </div>
+</section>
+
+<section class="video" id="video">
+  <div class="wrap">
+    <div class="vhead"><h2>See a real trip</h2><p>The Christmas batch to Rishikesh, filmed by the team. Tap any moment to jump to it.</p></div>
+    <div class="vgrid">
+      <div class="moments" id="m1"></div>
+      <div class="screen"><video id="film" src="video/episode-1.mp4" muted loop playsinline preload="none" poster="img/film.webp" aria-label="Video of the Christmas batch trip to Rishikesh"></video><div class="vbtn"><button type="button" id="play">Pause</button><button type="button" id="sound">Sound on</button></div></div>
+      <div class="moments" id="m2"></div>
+    </div>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <h2>Pick your seat</h2>
+    <form id="form" class="bgrid" novalidate>
+      <div class="fields">
+        <fieldset><legend>Where to?</legend><div class="pick" id="pick"></div></fieldset>
+        <fieldset id="roomBox"><legend>Room</legend><div class="pick two" id="room"></div></fieldset>
+        <label id="nameBox">Your name<input name="name" autocomplete="name" maxlength="50"></label>
+        <label>Mobile number<input name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="14" placeholder="10 digits"></label>
+        <label class="wide">Where will you board in Delhi/NCR?<input name="area" maxlength="60" placeholder="For example Noida or Dwarka"></label>
+      </div>
+      <div class="cabin" id="cabin">
+        <p class="front">Front of the bus</p>
+        <div class="seats" id="seats" role="group" aria-label="Seats"></div>
+        <p class="hint">Tap one seat for each person. This is your wish, the team confirms the final seats.</p>
+      </div>
+      <div class="cabin people" id="people" hidden><p class="front">How many people?</p><div class="step"><button type="button" data-n="-1" aria-label="One less">−</button><output id="count">2</output><button type="button" data-n="1" aria-label="One more">+</button></div><p class="hint">Tell us the place and dates on WhatsApp and we plan it with you.</p></div>
+      <div class="ticket" aria-live="polite">
+        <b class="tled" id="tLed"></b>
+        <dl><div class="full"><dt>Name</dt><dd id="tName"></dd></div><div><dt>Leaves</dt><dd id="tOut"></dd></div><div><dt>Back</dt><dd id="tBack"></dd></div><div><dt>Seats</dt><dd id="tSeats"></dd></div><div><dt>Room</dt><dd id="tRoom"></dd></div></dl>
+        <p class="tsum"><span id="tHow"></span><strong id="tSum"></strong></p>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn" type="submit">Send booking on WhatsApp</button>
+        <p class="tnote">This is a request. Your seat is booked when the team replies.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="insta" id="insta">
+  <div class="wrap ihead"><h2>Fresh from Instagram</h2><div class="arrows"><button type="button" id="prev" aria-label="Earlier posts">←</button><button type="button" id="next" aria-label="More posts">→</button></div></div>
+  <div class="reel" id="reel" tabindex="0" aria-label="Instagram posts"></div>
+  <p class="wrap"><a class="btn line" href="https://www.instagram.com/exotic_travel_india/" target="_blank" rel="noopener">Follow @exotic_travel_india</a></p>
+</section>
+
+<section class="know" id="know">
+  <div class="wrap">
+    <h2>Good to know</h2>
+    <div class="qa">
+      <div><h3>Coming alone?</h3><p>Most welcome. These are stranger trips, and everyone meets in an intro session on the bus.</p></div>
+      <div><h3>Pick-up point</h3><p>Trips start from Delhi/NCR at night. The team sends the exact place and time on WhatsApp.</p></div>
+      <div><h3>Advance</h3><p>The Christmas batch paid ₹1,000 to hold a seat. Ask for the advance on your trip.</p></div>
+      <div><h3>Your own group</h3><p>Choose "My own plan" in the form for a trip made for your friends, family or office.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="fled">SEE YOU ON THE BUS</p>
+    <p class="call"><a href="tel:+918920142345">89201 42345</a><a href="mailto:exoticindiatp@gmail.com">exoticindiatp@gmail.com</a></p>
+    <details><summary>Photo credits</summary><div id="credits"></div></details>
+    <p class="note">Website proposal by KAIRO, made from the public posts of Exotic India Travel Planner. It is not their official website yet. The bus and the small objects are illustrations.</p>
+  </div>
+</footer>
+<!-- trips, prices and posts are shared with the first theme -->
+<script src="../exotic-india/config.js"></script>
+<script src="scenes.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
