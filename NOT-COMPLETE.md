@@ -8,6 +8,16 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ---
 
+## 0. Taamir, the construction company film: the owner's look, then a real phone
+
+**Where:** `real-estate/taamir/`, on `dev` only, **not live** and not on the hub. Open `http://127.0.0.1:8471/real-estate/taamir/` after `python tools/serve.py`. The owner sent the reel DhchfClT-ln (a construction company site where scrolling plays one long camera flight) on 29 December 2026 and wants the same with a different building. Same order and motions: clouds, city, ground, wet concrete, a turning piece of stone, wall, frame, tower finishes itself, closer, through the glass, bare room, plaster, furnished home. Below the film: works, process with prices, studio, contact (the reel does not show these, they are ours).
+
+**How it works:** `film.js` holds the list of scenes (picture, camera, how long, how it changes into the next) and draws them with WebGL; `main.js` moves the words, the stone block and the scroll. `?p=7.5` holds the film at that moment (0 to about 25.7). The building stays the same because `rise`, `near`, `door` and `night` are made from the picture `tw-a-jaali` (`"from"` in `tools/ai-images/prompts/tower.json`). Pictures: `make.py`, then `layers-taamir.py`. The stone block: `blender/block.py`, then `layers-taamir.py block`. Originals are only in `tools/out/` on the owner's PC.
+
+**Done:** everything on the page; the checker is ok at all five sizes; 120 pictures a second on the owner's PC.
+
+**Left to do:** the owner's opinion; a try on a real phone; if the owner wants real AI video (Kling was suggested, not bought), each change between two scenes can become a clip, with the two pictures as first and last frame. That needs a player for clips in `film.js`, which does not exist yet.
+
 ## 0a. Gurleen & Angad, the chhatri invitation: try on a real phone
 
 **Where:** `wedding/gurleen-angad/`, **live** and on the hub since 29 December 2026. Open `http://127.0.0.1:8471/wedding/gurleen-angad/` after `python tools/serve.py`. The owner sent the reel Dhhr1ySI0-m (EverAfter, a Sikh wedding invitation) on 29 December 2026 and wants the same: same sections, order and motions, our own names, words and pictures. Order: chhatri on satin, Golden Temple lake with the couple, Save the Date calendar, invitation, Celebrations, Dress code, Us on Film. Our only addition is the last screen (reply and footer).

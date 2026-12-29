@@ -1,0 +1,166 @@
+[
+ {
+  "n": "tw-a-jaali",
+  "w": 1280,
+  "h": 720,
+  "seed": 21,
+  "p": "Photorealistic architectural photograph, wide street level view across a broad avenue at golden hour. A single landmark residential tower of honey coloured sandstone stands slightly right of centre, forty floors, stepped terraces at the base rising into a slender tower, facade of deep pointed arches and carved geometric stone lattice screens, bronze window frames, green planted terraces with trailing plants. A plain dark glass office block stands behind on the left. Trees, a few parked cars and small distant pedestrians, blue sky with soft small clouds, warm low sun. Shot on a full frame camera, 24mm lens, very sharp, realistic materials, no text, no logo."
+ },
+ {
+  "n": "tw-b-twist",
+  "w": 1280,
+  "h": 720,
+  "seed": 22,
+  "p": "Photorealistic architectural photograph, wide street level view across a broad avenue at golden hour. A single landmark residential tower stands slightly right of centre, forty floors, each floor plate rotated slightly from the one below so the whole tower gently twists, smooth white concrete floor bands with curved corners, floor to ceiling bronze tinted glass, warm timber ceilings under the balconies, planted sky gardens every few floors. A plain dark glass office block stands behind on the left. Trees, a few parked cars and small distant pedestrians, blue sky with soft small clouds, warm low sun. Shot on a full frame camera, 24mm lens, very sharp, realistic materials, no text, no logo."
+ },
+ {
+  "n": "tw-c-arch",
+  "w": 1280,
+  "h": 720,
+  "seed": 23,
+  "p": "Photorealistic architectural photograph, wide street level view across a broad avenue at golden hour. A single landmark residential building stands slightly right of centre, thirty floors, two slender ivory limestone towers joined at the top by a bridge with a garden on it, leaving one enormous open arch through the middle of the building where the sky shows, rows of tall round arched balconies, dark green bronze railings, planted terraces at the base. A plain dark glass office block stands behind on the left. Trees, a few parked cars and small distant pedestrians, blue sky with soft small clouds, warm low sun. Shot on a full frame camera, 24mm lens, very sharp, realistic materials, no text, no logo."
+ },
+ {
+  "n": "tw-sky",
+  "w": 1280,
+  "h": 720,
+  "seed": 31,
+  "p": "Aerial photograph from high above a thick sea of soft pink and peach cumulus clouds at sunrise, the sun just above the horizon in the upper middle, golden light on the cloud tops, nothing but clouds and sky. Photorealistic, shot on a full frame camera, very sharp, realistic materials, warm low golden sun, no text, no logo."
+ },
+ {
+  "n": "tw-city",
+  "w": 1280,
+  "h": 720,
+  "seed": 32,
+  "p": "Aerial drone photograph at sunrise over a green Indian city with low buildings and many trees, a wide calm river curving on the right, a tree lined avenue running to the horizon, in the centre one large empty plot of bare brown earth with two small excavators, beside it on the left one plain dark glass office block, sun on the horizon, light haze. Photorealistic, shot on a full frame camera, very sharp, realistic materials, warm low golden sun, no text, no logo."
+ },
+ {
+  "n": "tw-site",
+  "w": 1280,
+  "h": 720,
+  "seed": 33,
+  "p": "Ground level photograph of a large empty construction plot of bare brown earth, camera close to the ground, two yellow excavators and a mound of soil far away in the middle, a line of green trees and low city buildings along the horizon, golden sunrise sky with small clouds. Photorealistic, shot on a full frame camera, very sharp, realistic materials, warm low golden sun, no text, no logo."
+ },
+ {
+  "n": "tw-slab",
+  "w": 1280,
+  "h": 720,
+  "seed": 54,
+  "from": "tw-site",
+  "strength": 0.86,
+  "p": "Ground level photograph of a huge freshly poured concrete foundation slab, perfectly smooth flat pale grey wet concrete fills the whole lower half of the picture and shines with a long soft reflection of the low sun, camera close to the surface. Far away in the middle one yellow excavator, green trees and low city buildings along the horizon, golden sunrise sky with small clouds. Photorealistic, full frame camera, very sharp, no puddles, no mud, no text, no logo."
+ },
+ {
+  "n": "tw-wall",
+  "w": 1280,
+  "h": 720,
+  "seed": 35,
+  "p": "Photograph of a building site at sunrise, a freshly laid wall of honey coloured sandstone blocks runs across the whole lower half of the picture close to the camera, behind it a row of round grey concrete columns with steel bars sticking out of the tops, green trees and golden sky far behind, shallow depth of field. Photorealistic, shot on a full frame camera, very sharp, realistic materials, warm low golden sun, no text, no logo."
+ },
+ {
+  "n": "tw-frame",
+  "w": 1280,
+  "h": 720,
+  "seed": 36,
+  "p": "Photograph from a drone close to the corner of a residential tower under construction, grey concrete floor slabs and columns, the lower floors already covered with honey coloured sandstone and pointed arch openings without glass, steel bars on top, one yellow tower crane, tree lined avenue and small people far below on the right, golden sunset sky. Photorealistic, shot on a full frame camera, very sharp, realistic materials, warm low golden sun, no text, no logo."
+ },
+ {
+  "n": "tw-rise",
+  "w": 1280,
+  "h": 720,
+  "seed": 37,
+  "from": "tw-a-jaali",
+  "strength": 0.74,
+  "p": "Architectural photograph, street view of a residential tower under construction. The tower is a bare grey concrete frame, open floor slabs and columns, dark empty floors with no windows, steel bars on the roof, only the lowest floors are covered with honey coloured sandstone, a yellow tower crane stands beside it. Dark glass office block on the left, trees, parked cars, blue sky with soft clouds. Photorealistic, shot on a full frame camera, very sharp, realistic materials, warm low golden sun, no text, no logo."
+ },
+ {
+  "n": "tw-near",
+  "w": 1280,
+  "h": 720,
+  "seed": 38,
+  "from": "tw-a-jaali",
+  "crop": [
+   552,
+   400,
+   872,
+   580
+  ],
+  "strength": 0.6,
+  "p": "Architectural photograph of the facade of a honey coloured sandstone residential tower seen from a drone, arched windows with bronze frames, carved geometric stone lattice bands, deep balconies with trailing green plants and thin glass railings, crisp stone joints. Photorealistic, shot on a full frame camera, very sharp, realistic materials, warm low golden sun, no text, no logo."
+ },
+ {
+  "n": "tw-door",
+  "w": 1280,
+  "h": 720,
+  "seed": 46,
+  "from": "tw-near",
+  "crop": [
+   493,
+   331,
+   877,
+   547
+  ],
+  "strength": 0.7,
+  "p": "Close architectural photograph of one corner balcony of a honey coloured sandstone tower, wide clear glass doors with bronze frames, thin glass railing with a slim metal handrail, trailing green plants on both sides, a carved geometric stone lattice panel on the left, crisp stone texture and joints. Photorealistic, full frame camera, very sharp, warm low golden sun, no text, no logo."
+ },
+ {
+  "n": "tw-shell",
+  "w": 1280,
+  "h": 720,
+  "seed": 39,
+  "p": "Wide interior photograph of a large empty unfinished apartment, raw grey concrete walls, concrete ceiling and dusty concrete floor, a row of tall pointed arch window openings along the left side without glass, long beams of warm sunlight and long shadows across the floor, no furniture. Photorealistic, shot on a full frame camera, very sharp, realistic materials, warm low golden sun, no text, no logo."
+ },
+ {
+  "n": "tw-finish",
+  "w": 1280,
+  "h": 720,
+  "seed": 40,
+  "from": "tw-shell",
+  "strength": 0.5,
+  "p": "Wide interior photograph of a large empty finished luxury apartment, bright warm white plaster walls and bright white smooth ceiling with small round downlights, wide oak wood floor, a row of tall pointed arch windows along the left side with thin bronze frames and glass, long beams of warm sunlight and long shadows across the floor, no furniture. Photorealistic, shot on a full frame camera, very sharp, realistic materials, no text, no logo.",
+  "gamma": 0.55,
+  "tint": [
+   1.0,
+   0.95,
+   0.86
+  ]
+ },
+ {
+  "n": "tw-home",
+  "w": 1280,
+  "h": 720,
+  "seed": 41,
+  "from": "tw-finish",
+  "strength": 0.8,
+  "p": "Wide interior photograph of a luxury living room, warm white plaster walls, small round downlights, oak wood floor with a large soft rug, a row of tall pointed arch windows along the left side with thin bronze frames and light linen curtains, a long curved cream sofa on the left, a round stone coffee table with a brass bowl of fruit, a cognac leather armchair, a wooden dining table with chairs at the back, an indoor tree, warm evening sunlight. Photorealistic, shot on a full frame camera, very sharp, realistic materials, no text, no logo."
+ },
+ {
+  "n": "tw-villa",
+  "w": 1024,
+  "h": 1280,
+  "seed": 52,
+  "p": "Architectural photograph of a modern luxury courtyard house in Jaipur by a famous architect, two floors, long thin flat concrete roof with deep shade, walls of beige sandstone and off-white lime plaster, tall sliding teak shutters, a still dark reflecting pool in front, one frangipani tree, early evening, warm lamps glowing inside, calm natural colours. Photorealistic, full frame camera, very sharp, no text, no logo."
+ },
+ {
+  "n": "tw-office",
+  "w": 1280,
+  "h": 832,
+  "seed": 43,
+  "p": "Architectural photograph of a modern office building in an Indian city, eight floors, terracotta coloured vertical fins over glass, open ground floor with a wide stone stair, neem trees, people walking in, soft morning light. Photorealistic, shot on a full frame camera, very sharp, realistic materials, no text, no logo."
+ },
+ {
+  "n": "tw-night",
+  "w": 1280,
+  "h": 720,
+  "seed": 44,
+  "from": "tw-a-jaali",
+  "strength": 0.62,
+  "p": "Architectural photograph, street level view of a honey coloured sandstone residential tower at blue hour after sunset, warm light in the arched windows and balconies, planted terraces, street lamps on, dark glass office block on the left, deep blue sky, light trails of cars. Photorealistic, shot on a full frame camera, very sharp, realistic materials, no text, no logo.",
+  "gamma": 2.1,
+  "tint": [
+   0.42,
+   0.58,
+   1.0
+  ]
+ }
+]

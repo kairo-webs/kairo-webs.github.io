@@ -3,9 +3,11 @@
     tools/.venv/Scripts/python tools/ai-images/make.py tools/ai-images/prompts/shubh.json [name ...]
 
 Pictures go to tools/out/. A picture that already exists is skipped. With names, only those are made.
+A job with "from" (the name of a picture made before) starts from that picture: "strength" .3 keeps it, .8 keeps only the layout. "crop" takes a part of it, "gamma" (under 1 is lighter) and "tint" change its light first.
 """
-import base64, contextlib, ctypes, json, os, socket, subprocess, sys, time, urllib.request
+import base64, contextlib, ctypes, io, json, os, socket, subprocess, sys, time, urllib.request
 from pathlib import Path
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 STUDIO = Path(os.environ.get('AI_STUDIO', ROOT.parent / 'ai-studio'))
@@ -42,6 +44,14 @@ def image_server():
     finally: server.terminate(); server.wait(30)
 
 
+
+def start(j, w, h):
+    """The picture that "from" names, or the part of it given in "crop" (left, top, right, bottom)."""
+    im = Image.open(OUT / f"{j['from']}.png").convert('RGB'); b = io.BytesIO()
+    im = im.crop(j.get('crop', (0, 0, *im.size))).resize((w, h), Image.LANCZOS); g = j.get('gamma', 1)
+    im = im.point([min(255, round(255 * (v / 255) ** g * k)) for k in j.get('tint', (1, 1, 1)) for v in range(256)]); im.save(b, 'PNG'); return base64.b64encode(b.getvalue()).decode()
+
+
 def main():
     jobs = json.loads(Path(sys.argv[1]).read_text(encoding='utf-8')); only = set(sys.argv[2:])
     unknown = only - {j['n'] for j in jobs}
@@ -52,7 +62,9 @@ def main():
     with image_server() as ask:
         for j in todo:
             t, size = time.time(), j.get('size', 896)
-            try: picture = ask('txt2img', {'prompt': j['p'], 'width': j.get('w', size), 'height': j.get('h', size), 'steps': j.get('steps', 8), 'cfg_scale': 1.0, 'seed': j.get('seed', 11), 'batch_size': 1})
+            body = {'prompt': j['p'], 'width': j.get('w', size), 'height': j.get('h', size), 'steps': j.get('steps', 8), 'cfg_scale': 1.0, 'seed': j.get('seed', 11), 'batch_size': 1}
+            if 'from' in j: body |= {'init_images': [start(j, body['width'], body['height'])], 'denoising_strength': j.get('strength', .6)}
+            try: picture = ask('img2img' if 'from' in j else 'txt2img', body)
             except (OSError, KeyError, IndexError) as e: sys.exit(f"{j['n']} failed: {e}. See {OUT / 'server.log'}")
             (OUT / f"{j['n']}.png").write_bytes(picture)
             print(f"{j['n']} made in {time.time() - t:.0f} s", flush=True)
