@@ -8,6 +8,18 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 ---
 
+## 0a. Gurleen & Angad, the chhatri invitation: owner's review
+
+**Where:** `wedding/gurleen-angad/`, only on `dev`, **not live**. Open `http://127.0.0.1:8471/wedding/gurleen-angad/` after `python tools/serve.py`. The owner sent the reel Dhhr1ySI0-m (EverAfter, a Sikh wedding invitation) on 29 December 2026 and wants the same: same sections, order and motions, our own names, words and pictures. Order: chhatri on satin, Golden Temple lake with the couple, Save the Date calendar, invitation, Celebrations, Dress code, Us on Film. Our only addition is the last screen (reply and footer).
+
+**Owner's rule for this site:** never generate pictures of couples, use real ones. They are Wikimedia Commons photos, listed in `CREDITS.md`. Real people are not cut out and put in front of the Golden Temple: the hero shows the untouched photo in a gold frame.
+
+**How it works:** the client's details are in `config.js`. `dome.js` draws the chhatri as a real 3D dome (plain WebGL), `opening()` in `main.js` holds its timing, measured from the reel. `?open` skips the opening, `?t=2.9` freezes it at that second. Pictures: `tools/ai-images/prompts/gurleen.json` with `make.py`, then `layers-gurleen.py` (not at the same time, both need the graphics card); the originals are only in `tools/out/` on the owner's PC.
+
+**Done:** the whole page with all pictures; the checker is ok at all five sizes; spin, page lift, swipes, ribbons, film, menu and reply were tried with real drags at phone size.
+
+**Left to do:** 1. The owner's review and changes. 2. Going live and the hub (thumbnails, `SITES`, `README.md`), only after the owner says so. 3. A real phone: at phone size on the owner's PC the opening still stops once for about 0.13 s when the satin fades.
+
 ## 0b. Aparna & Shivansh: try on a real phone
 
 **Where:** `wedding/aparna-shivansh/`, **live** and on the hub since 28 December 2026. Look at it with `python tools/serve.py`, `http://127.0.0.1:8471/wedding/aparna-shivansh/` (`?open` skips the opening). It follows the owner's reel DhGBLMZtMnd: same sections, order and motions, no ideas of our own. The client's details are in `config.js`. Pictures: `tools/ai-images/prompts/aparna.json`, then `fix/aparna.py`, then `layers-aparna.py`; the originals are only in `tools/out/` on the owner's PC. **Left to do:** a try on a real phone.
