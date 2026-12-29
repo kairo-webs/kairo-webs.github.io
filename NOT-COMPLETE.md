@@ -16,27 +16,11 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Where:** `Products/pankhudi/` on `dev`, not live, not on the hub. Open `http://127.0.0.1:8471/Products/pankhudi/` after `python tools/serve.py`. The owner sent the Instagram reel Dgcn4lfB3XV ("BLOOM, The Art of Flowers") and asked for **the same website**: same sections, order and motions, our own pictures, name and words. For screenshots: `?open` skips the opening, `?s=3` starts on that bouquet, `?s=0&p=0.4&to=1` freezes a slide change (its writing stays the old one; that is only in this mode).
 
-**Done:** the whole page with real pictures; the checker is ok at all five sizes. The opening rose is one photo unfolded by `rose.js`.
+**Done:** the whole page with real pictures; the checker is ok at all five sizes. The opening rose is one photo unfolded by `rose.js`. On 29 December 2026 the owner had the ribbon round the bouquet replaced: single petals circle it all the time (`circle()` in `stage.js`), and in a slide change the same petals close round the old bouquet, burst outwards and uncover the new one. Waiting for the owner's review of this.
 
 **To change it:** words, flowers and prices are in `data.js` (`whatsapp` is empty: a real number goes there). Pictures: prompts `tools/ai-images/prompts/pankhudi.json`, made with `make.py`, cut with `layers-pankhudi.py`; the originals are only in `tools/out/` on the owner's PC.
 
 **Left to do:** the owner's review, a try on a real phone, then going live after their OK (hub entry, thumbnails, `README.md`; see `CLAUDE.md`).
-
-## 1. Tara & Kabir "Taaron ki Baraat": PAUSED, the owner did not like it
-
-**Where:** `wedding/tara-kabir/` on `dev`, not live and not on the hub. Open `http://127.0.0.1:8471/wedding/tara-kabir/` after `python tools/serve.py`. Add `?to=Sharma%20Family` for a guest's name. The owner asked for a 3D invitation more beautiful than Ishani & Vihaan.
-
-**Idea:** Tara means star. A jewelled gold star hangs over the desert at night; the guest lights it, it opens and flies from scene to scene, and each new scene appears through a star-shaped opening. The function's name stands inside the photo, behind the couple. The guest's reply is written in stars.
-
-**How it works:** `src/world.js` moves the camera through photos with a depth picture (`img/<name>-d.webp`: red depth, green people, blue lights), `src/star.js` is the star (three.js, no model file), `src/main.js` ties all to the scroll. After a change in `src/`: `node tools/build/build.js wedding/tara-kabir`. A new client only needs `config.js`, the title and the three preview tags. Pictures: prompts in `tools/ai-images/prompts/tara.json`, then `tools/ai-images/depth.py`.
-
-**Owner's review, 26 December 2026: not liked.** Named: the photos of the couple, the star, and the animation and transitions between scenes. They said "later, not now". **Do not work on it or put it live until they ask.** When they do, first agree on a new direction with them; do not just polish this one.
-
-## 2. Radhakrishnam: local only, still to be improved
-
-**Where:** `wedding/radhakrishnam-event-planner/` on `dev`. On 2026-12-25 the owner had it **taken off the live site** and off the hub. **Do not put it live** until they say so. The animated courtyard story was rejected ("it does not make sense"). It is now a mix of the old live version and a clear planner site: `curtain.js` parts strings of flowers to show the bride, six functions each fill the screen in their own colour, then services, an arched gallery, fees in shagun envelopes, letters, cities, muhurat dates and a form.
-
-**Left to do:** the owner's review. To go live again: its hub entry is in commit 2d2f0e1 (`assets/site.js`); its pictures are still in `assets/thumbs/wed-radhakrishnam*.jpg` and `assets/phones/` on `dev`.
 
 ## 3. BARAF: try on a real phone
 
