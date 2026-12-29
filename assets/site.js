@@ -37,10 +37,22 @@ const SITES = [
     sig: 'Scroll, and each bar rises out of a splash of milk',
     desc: 'A handmade ice bar shop. Mango, pista, jamun, chocolate and strawberry each take the whole screen. As you scroll, one bar leaves through the top and the next comes up out of a splash of milk, with a giant word behind it and fruit flying past. Then visitors fill a box of six, watch the price change and order it on WhatsApp.',
     tags: ['Milk splash', 'Colour-changing scenes', 'Box of six', 'Live price', 'WhatsApp order'] },
+  { name: 'Pankhudi', full: 'Pankhudi', cat: 'Flower shop', where: 'India', url: 'Products/pankhudi/', img: 'assets/thumbs/prod-pankhudi.jpg', img2: 'assets/thumbs/prod-pankhudi-2.jpg', c: '#e0436b',
+    sig: 'Petals circle the bouquet and carry in the next one',
+    desc: 'A flower shop where each bouquet takes the whole screen. Its own petals circle it all the time; on a change they close round it, burst outwards and uncover the next bouquet in a new colour. Below, visitors make their own bouquet, choose by occasion and order.',
+    tags: ['Circling petals', 'Colour-changing scenes', 'Make your own bouquet', 'Occasions', 'Order form'] },
   { name: 'Hotel Celebrations', full: 'Hotel Celebrations', cat: 'Hotel', where: 'Mandawa', url: 'hotel/celebrations-mandawa/', img: 'assets/thumbs/hotel-celebrations.jpg', img2: 'assets/thumbs/hotel-celebrations-2.jpg', c: '#f6a81c',
     sig: 'Walk through painted gates into the hotel',
     desc: 'A design proposal for a seven-room hotel in Mandawa, the painted town of Rajasthan. Scrolling walks through an elephant gate to the hotel at dusk, where the windows light up under fireworks, then through a peacock gate into the courtyard and a golden gate onto the terrace at night. The rooms sit in painted window frames, wall paintings fill with colour, reels play in the page and guests send their dates on WhatsApp.',
     tags: ['Walk-in scroll film', 'Painted gates', 'Rooms', 'Instagram reels', 'Google rating', 'WhatsApp booking'] },
+  { name: 'Exotic India', full: 'Exotic India Travel Planner', cat: 'Group trips', where: 'Delhi NCR', url: 'travel/exotic-india/', img: 'assets/thumbs/travel-exotic-india.jpg', img2: 'assets/thumbs/travel-exotic-india-2.jpg', c: '#ffc531',
+    sig: 'Clouds roll over the hills and the town comes out of them',
+    desc: 'A design proposal for a group travel planner. Rishikesh, Mussoorie and Nainital rise from behind their hills. In each trip nature fills the screen first, then clouds roll up and the town appears. Dates, prices, day plans and Instagram posts follow, and visitors book a seat on WhatsApp.',
+    tags: ['Full-screen places', 'Moving clouds', 'Trip dates and prices', 'Instagram posts', 'WhatsApp booking'] },
+  { name: 'Exotic India Night Bus', full: 'Exotic India · Night bus edition', cat: 'Group trips', where: 'Delhi NCR', url: 'travel/exotic-india-bus/', img: 'assets/thumbs/travel-exotic-india-bus.jpg', img2: 'assets/thumbs/travel-exotic-india-bus-2.jpg', c: '#ffb51f',
+    sig: 'Scroll, and a night bus drives from Delhi to the hills',
+    desc: 'A second design proposal for the same travel planner. A night coach stays in the centre while scrolling drives it out of Delhi to Rishikesh, Mussoorie and Nainital, and its lit board shows each place. Visitors then compare the trips, watch a reel, pick a seat and send a live ticket on WhatsApp.',
+    tags: ['Scroll drive', 'LED board', 'Trip comparison', 'Seat picker', 'Live ticket', 'WhatsApp booking'] },
   { name: 'Aurelle', full: 'Aurelle Estates', cat: 'Luxury real estate', where: 'Mumbai · Goa', url: 'real-estate/aurelle-estates/', img: 'assets/thumbs/re-aurelle.jpg', c: '#c8a978',
     sig: 'Masked reveals, pinned architecture scene',
     desc: 'An award-style landing page for a luxury property brand, with a page-load intro, masked text reveals, a pinned architecture scene and images that scale as you scroll.',
@@ -86,7 +98,7 @@ const SITES = [
     desc: 'A Christmas and New Year party invitation. Guests shake a snow globe and fly into a snowy village, open a card with a personal note, and open advent doors to find the details. The Christmas Express carries the evening from 7 PM to midnight, a Secret Santa tag rises out of a gift box, and the town clock strikes twelve under fireworks.',
     tags: ['Snow-globe intro', 'Advent calendar', 'Christmas Express', 'Secret Santa', 'Midnight countdown', 'Song', 'RSVP'] }
 ];
-const TYPES = [['wedding', 'Weddings & events'], ['Products', 'Brand products'], ['hotel', 'Hotels'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms'], ['music', 'DJs & artists'], ['invitations', 'Christmas & New Year']];
+const TYPES = [['wedding', 'Weddings & events'], ['Products', 'Brand products'], ['hotel', 'Hotels'], ['travel', 'Travel'], ['real-estate', 'Real estate'], ['restaurant', 'Restaurants'], ['salon', 'Salons & spas'], ['clinic', 'Clinics'], ['gym', 'Gyms'], ['music', 'DJs & artists'], ['invitations', 'Christmas & New Year']];
 SITES.forEach((s, i) => { s.i = i; s.type = s.url.split('/')[0]; });
 const GROUPS = TYPES.map(([key, label]) => { const sites = SITES.filter(s => s.type === key); return { key, label, sites, c: sites[0].c }; }).filter(g => g.sites.length);
 const pad = n => String(n).padStart(2, '0');
