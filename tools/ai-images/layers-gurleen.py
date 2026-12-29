@@ -51,7 +51,7 @@ def scene(n):
     im = Image.open(SRC / f'ga-{n}.png').convert('RGB'); big = enlarge(im, SCENE[n], n)
     if n == 'scene-p':       # a phone is taller than the picture: more sky and more water, so the temple stays whole
         w, h = big.size; t, b = round(h * .24), round(h * .16); tall = Image.new('RGB', (w, h + 800)); tall.paste(big.crop((0, 0, w, t)).resize((w, t + 380), Image.BICUBIC), (0, 0)); tall.paste(big.crop((0, t, w, h - b)), (0, t + 380)); tall.paste(big.crop((0, h - b, w, h)).resize((w, b + 420), Image.BICUBIC), (0, h - b + 380)); big = tall
-    if n == 'scene-w': w, h = big.size; t = h // 5; tall = Image.new('RGB', (w, h + 110)); tall.paste(big.crop((0, 0, w, t)).resize((w, t + 110), Image.BICUBIC), (0, 0)); tall.paste(big.crop((0, t, w, h)), (0, t + 110)); big = tall
+    if n == 'scene-w': w, h = big.size; t = h // 5; tall = Image.new('RGB', (w, h + 220)); tall.paste(big.crop((0, 0, w, t)).resize((w, t + 220), Image.BICUBIC), (0, 0)); tall.paste(big.crop((0, t, w, h)), (0, t + 220)); big = tall
     if n == 'satin': a = np.asarray(big, np.float32) / 255; l = a.mean(2); l = (l - l.min()) / (l.max() - l.min()); lo, hi = np.array([.86, .66, .71]), np.array([.985, .885, .91]); big = Image.fromarray(((lo + (hi - lo) * (l[..., None] * .75 + .25)) * 255).astype('uint8'))      # softer folds, so words stay easy to read
     big.save(TO / f'{n}.webp', quality=82, method=6); print(n, big.size, flush=True)
 
