@@ -143,7 +143,8 @@ section{position:relative;overflow:clip;isolation:isolate}
 footer{margin-top:6rem;font-size:1.05rem;color:#76602f}
 footer small{display:block;max-width:44rem;margin:.6rem auto 0;font-size:1rem}
 
-#sound{position:fixed;z-index:20;left:max(1rem,env(safe-area-inset-left));top:max(1rem,env(safe-area-inset-top));width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff1c2,#d2a349 60%,#9b6f22);color:#123b66;box-shadow:0 3px 10px #02143080;display:grid;place-items:center}
+#sound{position:fixed;z-index:20;left:max(1rem,env(safe-area-inset-left));top:max(1rem,env(safe-area-inset-top));min-width:46px;height:46px;padding:0 12px;border-radius:23px;background:radial-gradient(circle at 32% 28%,#fff1c2,#d2a349 60%,#b98a35);color:#123b66;box-shadow:0 3px 10px #02143080;display:flex;align-items:center;justify-content:center;gap:.5rem;font-size:1.1rem;font-weight:700}
+#sound.played span{display:none}
 #sound[hidden]{display:none}
 #sound svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
 #sound[aria-pressed=true] .no{display:none}

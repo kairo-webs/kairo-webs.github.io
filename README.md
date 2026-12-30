@@ -23,6 +23,7 @@
 | Exotic India, night bus edition (group trips, design proposal) | [kairo-webs.github.io/travel/exotic-india-bus](https://kairo-webs.github.io/travel/exotic-india-bus/) |
 | Hotel Celebrations (hotel, design proposal) | [kairo-webs.github.io/hotel/celebrations-mandawa](https://kairo-webs.github.io/hotel/celebrations-mandawa/) |
 | Vishal & Shrashti (wedding invite) | [kairo-webs.github.io/wedding/vishal-shrashti](https://kairo-webs.github.io/wedding/vishal-shrashti/) |
+| Raghav & Naina (wedding invite) | [kairo-webs.github.io/wedding/raghav-naina](https://kairo-webs.github.io/wedding/raghav-naina/) |
 | Gurleen & Angad (wedding invite) | [kairo-webs.github.io/wedding/gurleen-angad](https://kairo-webs.github.io/wedding/gurleen-angad/) |
 | Aparna & Shivansh (wedding invite) | [kairo-webs.github.io/wedding/aparna-shivansh](https://kairo-webs.github.io/wedding/aparna-shivansh/) |
 | Ishani & Vihaan (wedding invite) | [kairo-webs.github.io/wedding/ishani-vihaan](https://kairo-webs.github.io/wedding/ishani-vihaan/) |
@@ -46,6 +47,7 @@ wedding/
   gulmohar/                                  Wedding planner site with a swipe stage (one scene per function, price planner, film). Text and prices in js/data.js
   vishal-shrashti/                           Bright pastel wedding invitation (envelope-opening film, scratch-to-reveal date, countdown, shloka invitation page, RSVP)
                                              Edit everything in config.js; image/video/song guide in IMAGE-PROMPTS.md
+  raghav-naina/                              Papercut theatre wedding invitation (starry sky, balloon, palace, ring, hills, six functions, locket, countdown). Edit config.js
   gurleen-angad/                             Sikh wedding invitation (3D chhatri, Golden Temple lake, calendar, dress code, film strip). Edit config.js
   aparna-shivansh/                           Shiv Parvati wedding invitation in the Himalayas (names behind the peak, temple, functions, two hands, her step on his palm). Edit config.js
   ishani-vihaan/                             3D palace wedding invitation (knock, then walk through seven painted doors, a room per function, fireworks RSVP). Edit config.js; design in src.js, bundled to main.js
