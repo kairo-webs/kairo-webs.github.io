@@ -30,6 +30,13 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Left to do:** a try on a real phone. Known: on the very first visit the scroll stops a few times for up to 0.25 s on the owner's PC while the graphics card prepares; a second pass has none.
 
+## 0f. Reyansh & Myra, the 35-second announcement film: the owner's look, then a decision on the photos
+
+- `wedding/reyansh-myra/`, on `dev`, not live, not on the hub. Same scenes and order as reel DhiVSXrxXWY. Names, jokes and photo names are in `config.js`; pictures come from `tools/ai-images/layers-reyansh.py` (photo links are in its `CREDITS.md`).
+- The owner asked for photos of celebrity couples who are really married. The photo licences allow business use, but they do not cover the stars' own rights in their pictures. Before going live the owner must decide: keep them, or swap in a real client couple or licensed models.
+- Left: the owner's look, a real phone, then the usual go-live steps (hub entry, thumbs, README row, share picture).
+- Check: `node tools/check/check.js wedding/reyansh-myra`, and watch it once from start to end.
+
 ## 0a. Gurleen & Angad, the chhatri invitation: try on a real phone
 
 **Where:** `wedding/gurleen-angad/`, **live** and on the hub since 29 December 2026. Open `http://127.0.0.1:8471/wedding/gurleen-angad/` after `python tools/serve.py`. The owner sent the reel Dhhr1ySI0-m (EverAfter, a Sikh wedding invitation) on 29 December 2026 and wants the same: same sections, order and motions, our own names, words and pictures. Order: chhatri on satin, Golden Temple lake with the couple, Save the Date calendar, invitation, Celebrations, Dress code, Us on Film. Our only addition is the last screen (reply and footer).
