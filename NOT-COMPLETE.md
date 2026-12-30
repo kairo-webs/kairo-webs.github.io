@@ -18,6 +18,18 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Left to do:** the owner's opinion; a try on a real phone; if the owner wants real AI video (Kling was suggested, not bought), each change between two scenes can become a clip, with the two pictures as first and last frame. That needs a player for clips in `film.js`, which does not exist yet.
 
+## 0e. Raghav weds Naina, the papercut theatre invitation: the owner's look, then a real phone
+
+**Where:** `wedding/raghav-naina/`, on `dev` only, **not live** and not on the hub. Open `http://127.0.0.1:8471/wedding/raghav-naina/` after `python tools/serve.py`. The owner sent the reel Dhaw_xtNans (Missing Piece, 30 December 2026) and wants the same: same sections, order and motions, our own names, words and pictures. Order: starry sky with the names, curved paper theatre (balloon tied to a palace on clouds, moon, diamond ring with a waterfall, hills, two Ganeshas, Om), woven blue invitation, six functions in ovals, aqua silk with the route medallion and a locket on a chain, night roses with the RSVP medallion and "Things to know", gold paper with the Instagram medallion and the countdown.
+
+**How it works:** the client's details are in `config.js`. All positions in the sky are in `style.css` in `--u` (1vw) from the top of the theatre, with a second set for upright screens; `data-z` in `main.js` is how fast a piece moves with the scroll. The song starts at the first touch, browsers do not allow it earlier. Pictures: `tools/ai-images/prompts/raghav.json` with `make.py`, then `layers-raghav.py` (not at the same time, both need the graphics card); the originals, also of the photos (`rn-photos/`), are only in `tools/out/` on the owner's PC.
+
+**Couples:** none are generated (owner's rule). The functions and the locket show real photos, the couple on the hills is an old print of Radha and Krishna. The reel has drawn couples in the ovals; ask the owner whether the photos are fine.
+
+**Done:** the whole page; the checker is ok at all five sizes; reply form, map link, song button and changing pictures were tried at PC and phone size.
+
+**Left to do:** the owner's opinion; a try on a real phone. Known: on the very first visit the scroll stops a few times for up to 0.25 s on the owner's PC while the graphics card prepares; a second pass has none.
+
 ## 0a. Gurleen & Angad, the chhatri invitation: try on a real phone
 
 **Where:** `wedding/gurleen-angad/`, **live** and on the hub since 29 December 2026. Open `http://127.0.0.1:8471/wedding/gurleen-angad/` after `python tools/serve.py`. The owner sent the reel Dhhr1ySI0-m (EverAfter, a Sikh wedding invitation) on 29 December 2026 and wants the same: same sections, order and motions, our own names, words and pictures. Order: chhatri on satin, Golden Temple lake with the couple, Save the Date calendar, invitation, Celebrations, Dress code, Us on Film. Our only addition is the last screen (reply and footer).
