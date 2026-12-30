@@ -34,7 +34,9 @@ const TEXT = {
     f1:"petal", f2:"you are here", f3:"Fig. 1: Rose (Rosa)",
     c1:"This is me. One sine wave, all maths.", c2:"This is you. Different subject, same wave.", c3:"Two waves together. <b>That's DNA.</b>",
     v1:"I'll explain the numericals, <em>you teach me diagrams.</em>", v2:"If a test goes badly, <em>I'll make you laugh.</em>", v3:"On exam day, <em>the first all the best is from me.</em>",
-    q:"Q1. Will you be my girlfriend?", yes:"(a) Yes", wait:"(b) Let me think", talk:"Talk to {from}",
+    q:"Q1. Will you be my girlfriend?", yes:"(a) Yes", wait:"(b) Let me think", y1:"Sure?", y2:"Really sure?", y3:"Final answer?",
+    n1:"Too slow!", n2:"Over here", n3:"Nice try", n4:"Find x first", n5:"Wrong option!", n6:"Almost!", n7:"Okay, I'm tired",
+     talk:"Talk to {from}",
     calm:"There's no time limit on this paper. Take your time. Yes or no, the honest answer is the right one.",
     us:"Maths + Biology = us", tell:"Tell {from}", waYes:"Yes, {from} ❤️", waTalk:"Hi {from}"
   },
@@ -51,7 +53,9 @@ const TEXT = {
     f1:"petal", f2:"yahan tum ho", f3:"Fig. 1: Gulaab (Rosa)",
     c1:"Ye main. Akeli sine wave, poori maths.", c2:"Ye tum. Subject alag, par lehar wahi.", c3:"Do lehrein saath aayi. <b>Yahi DNA hai.</b>",
     v1:"Numericals main samjhaunga, <em>diagram tum sikhana.</em>", v2:"Test kharab jaaye, <em>to main hasaunga.</em>", v3:"Exam ke din, sabse pehla <em>all the best mera.</em>",
-    q:"Q1. Meri girlfriend banogi?", yes:"(a) Haan", wait:"(b) Sochne do", talk:"{from} se baat karo",
+    q:"Q1. Meri girlfriend banogi?", yes:"(a) Haan", wait:"(b) Sochne do", y1:"Pakka?", y2:"Sach mein pakka?", y3:"Final answer?",
+    n1:"Pakad ke dikhao!", n2:"Idhar hoon", n3:"Achhi koshish", n4:"Pehle x nikaalo", n5:"Galat option!", n6:"Bas zara sa!", n7:"Achha, thak gaya",
+     talk:"{from} se baat karo",
     calm:"Is paper mein koi time limit nahi. Aaram se socho. Haan ho ya na, sach wala jawab hi sahi jawab hai.",
     us:"Maths + Biology = hum", tell:"{from} ko batao", waYes:"Haan, {from} ❤️", waTalk:"Hi {from}"
   }
@@ -160,6 +164,10 @@ body.opened #lang{right:auto;left:14px}
 .btn{display:inline-block;border-radius:99px;padding:20px 34px;text-decoration:none}
 .yes{background:var(--red);color:#fff;padding-inline:52px;animation:beat 1.7s ease-in-out infinite}
 .wait{background:#fff;color:var(--wine)}
+#yes{position:relative;overflow:hidden;isolation:isolate;font-size:calc(1.15rem + var(--n,0)*.14rem);transition:font-size .3s;touch-action:manipulation}
+#yes:before{content:"";position:absolute;inset:0;z-index:-1;background:#e8475f;transform-origin:0 50%;transform:scaleX(calc(var(--n,0)/4));transition:transform .4s cubic-bezier(.2,.9,.3,1)}
+#wait{min-width:12em;padding-inline:14px;text-align:center;position:relative;z-index:5;white-space:nowrap;touch-action:manipulation;transition:transform .32s cubic-bezier(.2,1.3,.4,1);user-select:none;-webkit-user-select:none}
+#wait.run{box-shadow:0 6px 18px #4b0a1e38}
 @keyframes beat{0%,40%,100%{transform:scale(1)}14%{transform:scale(1.07)}28%{transform:scale(1.02)}}
 .calm{max-width:25em;margin-top:24px;font-size:1.25rem;text-wrap:balance}
 body.yes-said #ask{color:#ffe9ec}
@@ -361,8 +369,33 @@ if(location.search==='?open')openIt();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target);}}),{threshold:.3});$$('.in').forEach(e=>io.observe(e));
 
 /* jawab */
-$('#wait').onclick=()=>{$('#calm').hidden=false;$('#wait').hidden=true;$('#talk').hidden=false;$('#calm').scrollIntoView({block:'nearest',behavior:'smooth'});};
-$('#yes').onclick=()=>{document.body.classList.add('yes-said');$('#q').hidden=true;$('#done').hidden=false;$('#done').focus({preventScroll:true});$('#ask').scrollIntoView({behavior:'smooth'});burst(90,.45);rainUntil=performance.now()+9000;};
+const yes=$('#yes'),wait=$('#wait');let taps=0,runs=0,tired=calmMotion,busy=0;
+/* "sochne do" bhaagta hai, 7 baar ke baad thak jaata hai, phir sach mein kaam karta hai */
+function dodge(){
+  const now=performance.now();if(tired||now<busy)return;busy=now+260;runs++;
+  if(runs>7){tired=true;wait.classList.remove('run');wait.style.transform='';put(wait,'wait');return;}
+  put(wait,'n'+runs);
+  const m=new DOMMatrix(getComputedStyle(wait).transform),b=wait.getBoundingClientRect(),w=wait.offsetWidth,h=wait.offsetHeight,bx=b.left-m.e,by=b.top-m.f;
+  if(runs===7){wait.classList.remove('run');wait.style.transform='';setTimeout(()=>{tired=true;if(!wait.hidden)put(wait,'wait');},1300);return;}
+  const a=$('#ask').getBoundingClientRect(),y0=Math.max(74,a.top+10),y1=Math.min(innerHeight,a.bottom)-h-14,x1=innerWidth-w-14;
+  const hit=(x,y,e,p)=>{const q=e.getBoundingClientRect();return x<q.right+p&&x+w>q.left-p&&y<q.bottom+p&&y+h>q.top-p;};
+  let best=null;for(let k=0;k<120;k++){const x=14+Math.random()*Math.max(0,x1-14),y=y0+Math.random()*Math.max(0,y1-y0);
+    if(hit(x,y,yes,14)||Math.hypot(x-b.left,y-b.top)<130)continue;best=best||[x,y];if(k<90&&(hit(x,y,$('#q h2'),2)||hit(x,y,$('#q .script'),0)))continue;best=[x,y];break;}
+  if(best){wait.classList.add('run');wait.style.transform=`translate(${best[0]-bx}px,${best[1]-by}px)`;}
+}
+wait.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')dodge();});
+wait.addEventListener('pointerdown',e=>{if(!tired){e.preventDefault();dodge();}});
+wait.onclick=e=>{
+  if(!tired){if(e.detail===0)dodge();return;}
+  $('#calm').hidden=false;wait.hidden=true;$('#talk').hidden=false;$('#calm').scrollIntoView({block:'nearest',behavior:'smooth'});
+};
+/* "haan" ek chhota game: chaar tap mein button bhar jaata hai */
+yes.onclick=()=>{
+  taps++;yes.style.setProperty('--n',taps);
+  if(taps<4){put(yes,'y'+taps);const b=yes.getBoundingClientRect();burst(8+taps*7,(b.top+b.height/2)/innerHeight);navigator.vibrate?.(25);return;}
+  yes.disabled=true;navigator.vibrate?.([40,60,90]);
+  setTimeout(()=>{document.body.classList.add('yes-said');$('#q').hidden=true;$('#done').hidden=false;$('#done').focus({preventScroll:true});$('#ask').scrollIntoView({behavior:'smooth'});burst(90,.45);rainUntil=performance.now()+9000;},calmMotion?0:350);
+};
 </script>
 </body>
 </html>
