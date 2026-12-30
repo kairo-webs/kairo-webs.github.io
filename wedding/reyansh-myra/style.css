@@ -4,12 +4,13 @@
 @font-face{font-family:Laila;src:url(fonts/laila.woff2) format("woff2");font-weight:600;font-display:block}
 *{box-sizing:border-box;margin:0;padding:0}
 /* --u: one hundredth of the picture width. A phone uses its full width, a wide screen a 9:14.5 middle part. */
-:root{--u:min(1vw,.62svh)}
+:root{--dock:0px;--h:calc(100svh - var(--dock));--u:min(1vw,calc(var(--h)*.0062))}
+:root.playing{--dock:200px}
 html,body{height:100%;overflow:hidden;background:#8a0f18;color:#fff;font-family:Laila,serif;font-weight:600;-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid #ffd257;outline-offset:3px}
 ul{list-style:none}img{display:block;width:100%;height:auto}
-#film{position:fixed;inset:0;height:100svh}
+#film{position:fixed;inset:0;height:var(--h)}
 .scene{position:absolute;inset:0;overflow:hidden;visibility:hidden;background-size:cover;background-position:50%}
 .scene.on{visibility:visible;z-index:2;animation:scene .45s both}
 .scene.under{visibility:visible;z-index:1}
@@ -98,12 +99,16 @@ footer p{max-width:62ch;margin:6px auto 0}footer #who{text-decoration:underline;
 /* ---- controls */
 #bars{position:fixed;z-index:20;top:max(8px,env(safe-area-inset-top));left:50%;width:calc(88*var(--u));margin-left:calc(-44*var(--u));display:flex;gap:5px}
 #bars i{flex:1;height:3px;border-radius:3px;background:#ffffff70;overflow:hidden;box-shadow:0 0 3px #0005}#bars b{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:0 0}
-.turn{position:fixed;z-index:10;top:0;bottom:0;width:50%}#prev{left:0;width:30%}#next{right:0;width:70%}.turn[hidden]{display:none}
+.turn{position:fixed;z-index:10;top:0;height:var(--h);width:50%}#prev{left:0;width:30%}#next{right:0;width:70%}.turn[hidden]{display:none}
 .turn:focus-visible{outline-offset:-6px}
 body[data-scene="4"] footer{z-index:30}
 #sound{position:fixed;z-index:25;right:max(14px,calc(50vw - 47*var(--u)));top:max(20px,calc(env(safe-area-inset-top) + 20px));height:42px;min-width:42px;padding:0 11px;border-radius:42px;background:#1d1a2bcc;display:flex;align-items:center;gap:7px;font-size:14px}
 #sound svg{width:20px;fill:none;stroke:currentColor;stroke-width:1.800;stroke-linecap:round}
 #sound[aria-pressed=true] .no{display:none}#sound.played span{display:none}
+/* the YouTube player is always fully visible while it plays: under the film on a phone, beside it on a wide screen */
+#dock{position:fixed;z-index:40;left:0;right:0;bottom:0;height:200px;background:#0b0b12;visibility:hidden}.playing #dock{visibility:visible}
+#dock iframe{display:block;border:0;margin:0 auto;width:100%;max-width:420px;height:200px}
+@media (min-aspect-ratio:3/2){:root.playing{--dock:0px}#dock{left:auto;right:16px;bottom:16px;width:clamp(200px,calc(50vw - 50*var(--u) - 24px),300px);border-radius:12px;overflow:hidden;box-shadow:0 8px 30px #0007}}
 dialog{margin:auto;width:min(520px,92vw);max-height:86svh;padding:24px;border:0;border-radius:16px;background:#fffaf0;color:#2b2b33;font-weight:600;font-size:14px;line-height:1.45}
 dialog::backdrop{background:#000a}dialog h2{font:400 26px Abril;margin-bottom:8px}dialog li{margin-top:10px}dialog a{color:#8a1f32}dialog button{margin-top:18px;min-height:42px;padding:0 24px;border-radius:40px;background:#8a1f32;color:#fff}
 @media (prefers-reduced-motion:reduce){.on .in,.on .heart,.on .star,.on .man img,.scene.on{animation:none;opacity:1}}

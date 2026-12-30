@@ -30,12 +30,12 @@ To carry on from any computer, open the repo in Claude Code and paste:
 
 **Left to do:** a try on a real phone. Known: on the very first visit the scroll stops a few times for up to 0.25 s on the owner's PC while the graphics card prepares; a second pass has none.
 
-## 0f. Reyansh & Myra, the 35-second announcement film: the owner's look, then a decision on the photos
+## 0f. Reyansh & Myra, the 35-second announcement film: try on a real phone
 
-- `wedding/reyansh-myra/`, on `dev`, not live, not on the hub. Same scenes and order as reel DhiVSXrxXWY. Names, jokes and photo names are in `config.js`; pictures come from `tools/ai-images/layers-reyansh.py` (photo links are in its `CREDITS.md`).
-- The owner asked for photos of celebrity couples who are really married. The photo licences allow business use, but they do not cover the stars' own rights in their pictures. Before going live the owner must decide: keep them, or swap in a real client couple or licensed models.
-- Left: the owner's look, a real phone, then the usual go-live steps (hub entry, thumbs, README row, share picture).
-- Check: `node tools/check/check.js wedding/reyansh-myra`, and watch it once from start to end.
+- `wedding/reyansh-myra/`, live with the owner's OK. The song streams from the official T-Series video on YouTube in a visible player (YouTube's rules do not allow hiding it). T-Series blocks it on a local address, so locally the spare song plays; test the real song on the live address only.
+- Left: on a real iPhone and Android, tap once and see that the YouTube song starts. If the iPhone needs a second tap on the player itself, that is an iPhone rule.
+- If a star's team, or T-Series, ever objects: swap the photos in `img/` (script `tools/ai-images/layers-reyansh.py`) or empty `youtube` in `config.js`.
+- Check: `node tools/check/check.js wedding/reyansh-myra`.
 
 ## 0a. Gurleen & Angad, the chhatri invitation: try on a real phone
 

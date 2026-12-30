@@ -16,4 +16,5 @@ The photos show real people who are really married to each other. They have no c
 
 - `dhol`, `shehnai`: made with Z-Image-Turbo (`tools/ai-images/prompts/reyansh.json`). Papers, border, hearts and garland: drawn for this page.
 - Fonts: Abril Fatface, Shrikhand, Playball, Laila (SIL Open Font License).
-- Song: the shared wedding song, the same file as in `wedding/gurleen-angad`.
+- Song: "Anjaana Anjaani" title song, T-Series, streamed from the official video https://www.youtube.com/watch?v=aD0G39jvEu8 in a visible YouTube player (no copy is kept here).
+- Spare song when YouTube does not work: the shared wedding song, the same file as in `wedding/gurleen-angad`.

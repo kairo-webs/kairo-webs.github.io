@@ -31,17 +31,33 @@ $('#next').onclick = () => go(1); $('#prev').onclick = () => go(-1); $('#again')
 addEventListener('keydown', (e) => { if ($('#credits').open) return; if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
 let x0 = null; addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true }); addEventListener('touchend', (e) => { const d = e.changedTouches[0].clientX - x0; if (!$('#credits').open && Math.abs(d) > 50) go(d < 0 ? 1 : -1); }, { passive: true });
 
-const dlg = $('#credits'); dlg.innerHTML = `<h2>Photo credits</h2><p>Photos from Wikimedia Commons, cropped and cut out. No one shown has any part in this demo.</p><ul>${S.credits.map(([w, by, l, u]) => `<li>${w}<br>Photo: ${by}, <a href="${u}" target="_blank" rel="noopener">${l}</a></li>`).join('')}</ul><button type="button">Close</button>`;
+const dlg = $('#credits'); dlg.innerHTML = `<h2>Photo credits</h2><p>Photos from Wikimedia Commons, cropped and cut out. No one shown has any part in this demo.</p><ul>${S.credits.map(([w, by, l, u]) => `<li>${w}<br>Photo: ${by}, <a href="${u}" target="_blank" rel="noopener">${l}</a></li>`).join('')}</ul><p style="margin-top:12px">Song: "Anjaana Anjaani" title song, T-Series, played from its official YouTube video.</p><button type="button">Close</button>`;
 $('#who').onclick = () => dlg.showModal(); $('button', dlg).onclick = () => dlg.close(); dlg.onclick = (e) => { if (e.target === dlg) dlg.close(); };
 
-// ---------- song
-const b = $('#sound'), song = Object.assign(new Audio(), { src: S.song, loop: true, volume: 0, preload: 'auto' }); let fade, was, touched = false;
-const sound = (on) => { touched = true; b.setAttribute('aria-pressed', on); clearInterval(fade); if (on) song.play().then(() => b.classList.add('played')).catch(() => { touched = false; b.setAttribute('aria-pressed', false); clearInterval(fade); }); fade = setInterval(() => { const v = song.volume + (on ? .05 : -.12); song.volume = Math.max(0, Math.min(.7, v)); if (v >= .7 || v <= 0) { clearInterval(fade); if (!on) song.pause(); } }, 90); };
-b.onclick = (e) => { e.stopPropagation(); sound(b.getAttribute('aria-pressed') !== 'true'); };
+// ---------- song: the official YouTube video in a small visible player, or our own file if YouTube does not work
+const b = $('#sound'), dock = $('#dock'); let tube = null, tubeOk = false, file = null, fade, was = false, on = false, touched = false, late;
+const mark = (v) => { on = v; b.setAttribute('aria-pressed', v); };
+const open = (v) => { document.documentElement.classList.toggle('playing', v); dock.inert = !v; };
+const own = (v) => {
+  file ||= Object.assign(new Audio(), { src: S.song, loop: true, volume: 0 }); clearInterval(fade);
+  if (v) file.play().then(() => b.classList.add('played')).catch(() => { touched = false; mark(false); clearInterval(fade); });
+  fade = setInterval(() => { const n = file.volume + (v ? .05 : -.12); file.volume = Math.max(0, Math.min(.7, n)); if (n >= .7 || n <= 0) { clearInterval(fade); if (!v) file.pause(); } }, 90);
+};
+const sound = (v) => { touched = true; mark(v); clearTimeout(late); if (tubeOk) { open(v); v ? tube.playVideo() : tube.pauseVideo(); } else if (v && S.youtube && !tube?.failed) late = setTimeout(() => { fail(); }, 3500); else own(v); };
+const fail = () => { if (tube) tube.failed = true; else tube = { failed: true }; tubeOk = false; open(false); if (on && (!file || file.paused)) own(true); };
+if (S.youtube) {
+  window.onYouTubeIframeAPIReady = () => { if (tube?.failed) return; const t = new YT.Player('yt', { host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%', videoId: S.youtube, playerVars: { playsinline: 1, rel: 0, loop: 1, playlist: S.youtube }, events: {
+    onReady: () => { if (tube?.failed) return; tube = t; tubeOk = true; if (on) sound(true); },
+    onError: () => { tube = tube || t; fail(); },
+    onStateChange: (e) => { if (e.data === 1) { b.classList.add('played'); touched = true; mark(true); } if (e.data === 2 && !document.hidden) mark(false); },
+  } }); };
+  const s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api'; s.onerror = fail; document.head.append(s);
+}
+b.onclick = (e) => { e.stopPropagation(); sound(!on); };
 for (const k of ['pointerup', 'keydown']) addEventListener(k, (e) => { if (!touched && !b.contains(e.target)) sound(true); });
-document.addEventListener('visibilitychange', () => { if (document.hidden) { was = !song.paused; song.pause(); } else if (was) song.play().catch(() => {}); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) { was = on; if (on) tubeOk ? tube.pauseVideo() : file?.pause(); } else if (was) tubeOk ? tube.playVideo() : file?.play().catch(() => {}); });
 
 const ready = Promise.all([document.fonts.ready, ...[...all[0].querySelectorAll('img')].map((i) => i.decode().catch(() => {}))]);
-Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => { show(0); last = performance.now(); requestAnimationFrame(tick); sound(true); });
+Promise.race([ready, new Promise((r) => setTimeout(r, 2500))]).then(() => { show(0); last = performance.now(); requestAnimationFrame(tick); });
 window.film = { show };
 })();

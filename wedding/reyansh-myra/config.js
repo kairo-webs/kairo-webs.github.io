@@ -1,6 +1,8 @@
 // Naam, baatein aur photos yahin badalte hain.
 window.STORY = {
-  bride: 'Myra', groom: 'Reyansh', song: 'music/song.mp3',
+  bride: 'Myra', groom: 'Reyansh', 
+  youtube: 'aD0G39jvEu8',       // gaana YouTube ke official video se chalta hai
+  song: 'music/song.mp3',       // YouTube na chale to yeh gaana chalta hai
   parents: { title: 'These 4 got married', photos: ['javed', 'shabana', 'mahesh', 'soni'], then: 'To get these 2 married', couple: 'duo1' },
   brideCards: [
     ['🎭', 'Drama:', 'Lifetime membership'], ['😴', 'Sleeping:', 'Five more minutes (always)'], ['🍬', '', 'Sweet, with a little masala'],
